@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#05080d"/><stop offset=".55" stop-color="#0c1620"/><stop offset="1" stop-color="#05080d"/></linearGradient>
+<pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="#d8b46a" stroke-opacity=".1"/></pattern>
+<filter id="soft"><feGaussianBlur stdDeviation="85"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#base)"/><circle cx="1250" cy="447" r="312" fill="#d8b46a" opacity="0.12" filter="url(#soft)"/><circle cx="1228" cy="763" r="182" fill="#1f7a70" opacity="0.12" filter="url(#soft)"/><circle cx="1030" cy="543" r="289" fill="#d8b46a" opacity="0.12" filter="url(#soft)"/><rect width="1600" height="1000" fill="url(#grid)" opacity=".6"/><path d="M724 574 q224 99 232 0" fill="none" stroke="#d8b46a" stroke-opacity="0.12" stroke-width="2"/><path d="M1110 715 q222 74 248 0" fill="none" stroke="#d8b46a" stroke-opacity="0.17" stroke-width="2"/><path d="M310 360 q196 78 214 0" fill="none" stroke="#d8b46a" stroke-opacity="0.11" stroke-width="2"/><path d="M377 233 q190 44 245 0" fill="none" stroke="#d8b46a" stroke-opacity="0.15" stroke-width="2"/><path d="M1358 503 q166 -129 218 0" fill="none" stroke="#d8b46a" stroke-opacity="0.16" stroke-width="2"/><path d="M104 399 q211 -118 293 0" fill="none" stroke="#d8b46a" stroke-opacity="0.08" stroke-width="2"/><path d="M692 125 q146 52 195 0" fill="none" stroke="#d8b46a" stroke-opacity="0.18" stroke-width="2"/>
+<text x="70" y="920" font-family="monospace" font-size="145" font-weight="700" fill="#d8b46a" opacity=".07">AURORA STAYS</text>
+<text x="70" y="112" font-family="monospace" font-size="22" letter-spacing="7" fill="#d8b46a" opacity=".55">DINING / AURORA STAYS</text>
+<path d="M70 130H1530" stroke="#d8b46a" stroke-opacity=".28"/>
+</svg>

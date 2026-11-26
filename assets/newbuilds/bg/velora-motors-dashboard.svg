@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#05080d"/><stop offset=".55" stop-color="#0c1620"/><stop offset="1" stop-color="#05080d"/></linearGradient>
+<pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="#e5484d" stroke-opacity=".1"/></pattern>
+<filter id="soft"><feGaussianBlur stdDeviation="85"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#base)"/><circle cx="1291" cy="762" r="353" fill="#e5484d" opacity="0.13" filter="url(#soft)"/><circle cx="271" cy="289" r="286" fill="#f0a93b" opacity="0.08" filter="url(#soft)"/><circle cx="1097" cy="706" r="373" fill="#e5484d" opacity="0.15" filter="url(#soft)"/><rect width="1600" height="1000" fill="url(#grid)" opacity=".6"/><path d="M119 790 q141 70 216 0" fill="none" stroke="#e5484d" stroke-opacity="0.17" stroke-width="2"/><path d="M309 815 q187 -47 335 0" fill="none" stroke="#e5484d" stroke-opacity="0.12" stroke-width="2"/><path d="M1108 737 q178 -42 333 0" fill="none" stroke="#e5484d" stroke-opacity="0.12" stroke-width="2"/><path d="M162 89 q250 76 364 0" fill="none" stroke="#e5484d" stroke-opacity="0.16" stroke-width="2"/><path d="M496 607 q132 142 347 0" fill="none" stroke="#e5484d" stroke-opacity="0.09" stroke-width="2"/><path d="M1090 834 q154 -78 399 0" fill="none" stroke="#e5484d" stroke-opacity="0.11" stroke-width="2"/><path d="M478 273 q212 81 380 0" fill="none" stroke="#e5484d" stroke-opacity="0.12" stroke-width="2"/>
+<text x="70" y="920" font-family="monospace" font-size="145" font-weight="700" fill="#e5484d" opacity=".07">VELORA MOTORS</text>
+<text x="70" y="112" font-family="monospace" font-size="22" letter-spacing="7" fill="#e5484d" opacity=".55">DASHBOARD / VELORA MOTORS</text>
+<path d="M70 130H1530" stroke="#e5484d" stroke-opacity=".28"/>
+</svg>

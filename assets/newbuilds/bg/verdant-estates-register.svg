@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#05080d"/><stop offset=".55" stop-color="#0c1620"/><stop offset="1" stop-color="#05080d"/></linearGradient>
+<pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="#2f8f83" stroke-opacity=".1"/></pattern>
+<filter id="soft"><feGaussianBlur stdDeviation="85"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#base)"/><circle cx="910" cy="607" r="361" fill="#2f8f83" opacity="0.14" filter="url(#soft)"/><circle cx="1087" cy="408" r="213" fill="#d8a84a" opacity="0.11" filter="url(#soft)"/><circle cx="485" cy="738" r="211" fill="#2f8f83" opacity="0.13" filter="url(#soft)"/><rect width="1600" height="1000" fill="url(#grid)" opacity=".6"/><path d="M1301 286 q141 148 199 0" fill="none" stroke="#2f8f83" stroke-opacity="0.15" stroke-width="2"/><path d="M1338 177 q91 114 354 0" fill="none" stroke="#2f8f83" stroke-opacity="0.15" stroke-width="2"/><path d="M989 895 q177 147 322 0" fill="none" stroke="#2f8f83" stroke-opacity="0.20" stroke-width="2"/><path d="M872 859 q206 -58 209 0" fill="none" stroke="#2f8f83" stroke-opacity="0.11" stroke-width="2"/><path d="M1113 876 q166 93 371 0" fill="none" stroke="#2f8f83" stroke-opacity="0.11" stroke-width="2"/><path d="M1275 685 q175 71 380 0" fill="none" stroke="#2f8f83" stroke-opacity="0.17" stroke-width="2"/><path d="M756 571 q132 -159 218 0" fill="none" stroke="#2f8f83" stroke-opacity="0.10" stroke-width="2"/>
+<text x="70" y="920" font-family="monospace" font-size="145" font-weight="700" fill="#2f8f83" opacity=".07">VERDANT ESTATES</text>
+<text x="70" y="112" font-family="monospace" font-size="22" letter-spacing="7" fill="#2f8f83" opacity=".55">REGISTER / VERDANT ESTATES</text>
+<path d="M70 130H1530" stroke="#2f8f83" stroke-opacity=".28"/>
+</svg>

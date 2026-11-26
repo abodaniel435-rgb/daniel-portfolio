@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#05080d"/><stop offset=".55" stop-color="#0c1620"/><stop offset="1" stop-color="#05080d"/></linearGradient>
+<pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="#ff6b2c" stroke-opacity=".1"/></pattern>
+<filter id="soft"><feGaussianBlur stdDeviation="85"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#base)"/><circle cx="1399" cy="252" r="377" fill="#ff6b2c" opacity="0.11" filter="url(#soft)"/><circle cx="343" cy="473" r="186" fill="#ffd166" opacity="0.13" filter="url(#soft)"/><circle cx="190" cy="501" r="324" fill="#ff6b2c" opacity="0.14" filter="url(#soft)"/><rect width="1600" height="1000" fill="url(#grid)" opacity=".6"/><path d="M990 434 q223 -130 257 0" fill="none" stroke="#ff6b2c" stroke-opacity="0.15" stroke-width="2"/><path d="M1007 513 q91 -91 366 0" fill="none" stroke="#ff6b2c" stroke-opacity="0.12" stroke-width="2"/><path d="M321 501 q254 43 182 0" fill="none" stroke="#ff6b2c" stroke-opacity="0.19" stroke-width="2"/><path d="M242 92 q215 80 365 0" fill="none" stroke="#ff6b2c" stroke-opacity="0.15" stroke-width="2"/><path d="M1070 619 q167 124 351 0" fill="none" stroke="#ff6b2c" stroke-opacity="0.14" stroke-width="2"/><path d="M754 678 q142 -143 283 0" fill="none" stroke="#ff6b2c" stroke-opacity="0.16" stroke-width="2"/><path d="M283 165 q160 -88 317 0" fill="none" stroke="#ff6b2c" stroke-opacity="0.10" stroke-width="2"/>
+<text x="70" y="920" font-family="monospace" font-size="145" font-weight="700" fill="#ff6b2c" opacity=".07">FORGE ATHLETICS</text>
+<text x="70" y="112" font-family="monospace" font-size="22" letter-spacing="7" fill="#ff6b2c" opacity=".55">INDEX / FORGE ATHLETICS</text>
+<path d="M70 130H1530" stroke="#ff6b2c" stroke-opacity=".28"/>
+</svg>

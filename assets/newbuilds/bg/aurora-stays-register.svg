@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#05080d"/><stop offset=".55" stop-color="#0c1620"/><stop offset="1" stop-color="#05080d"/></linearGradient>
+<pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="#d8b46a" stroke-opacity=".1"/></pattern>
+<filter id="soft"><feGaussianBlur stdDeviation="85"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#base)"/><circle cx="255" cy="418" r="275" fill="#d8b46a" opacity="0.08" filter="url(#soft)"/><circle cx="448" cy="278" r="274" fill="#1f7a70" opacity="0.11" filter="url(#soft)"/><circle cx="822" cy="342" r="257" fill="#d8b46a" opacity="0.08" filter="url(#soft)"/><rect width="1600" height="1000" fill="url(#grid)" opacity=".6"/><path d="M1053 316 q112 -97 243 0" fill="none" stroke="#d8b46a" stroke-opacity="0.13" stroke-width="2"/><path d="M1234 656 q192 122 338 0" fill="none" stroke="#d8b46a" stroke-opacity="0.12" stroke-width="2"/><path d="M1274 639 q248 -87 270 0" fill="none" stroke="#d8b46a" stroke-opacity="0.14" stroke-width="2"/><path d="M1068 526 q144 -146 279 0" fill="none" stroke="#d8b46a" stroke-opacity="0.20" stroke-width="2"/><path d="M455 709 q221 117 367 0" fill="none" stroke="#d8b46a" stroke-opacity="0.12" stroke-width="2"/><path d="M153 615 q116 -90 396 0" fill="none" stroke="#d8b46a" stroke-opacity="0.10" stroke-width="2"/><path d="M979 637 q260 88 210 0" fill="none" stroke="#d8b46a" stroke-opacity="0.08" stroke-width="2"/>
+<text x="70" y="920" font-family="monospace" font-size="145" font-weight="700" fill="#d8b46a" opacity=".07">AURORA STAYS</text>
+<text x="70" y="112" font-family="monospace" font-size="22" letter-spacing="7" fill="#d8b46a" opacity=".55">REGISTER / AURORA STAYS</text>
+<path d="M70 130H1530" stroke="#d8b46a" stroke-opacity=".28"/>
+</svg>

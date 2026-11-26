@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05080d">
+<meta name="description" content="Your bookings, membership requests and saved enquiries.">
+<title>Forge Athletics — Dashboard</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2305080d'/><circle cx='16' cy='16' r='8' fill='none' stroke='%23d8b46a' stroke-width='3'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>(function(){var d=document.documentElement;var low=(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||(navigator.connection&&navigator.connection.saveData);d.dataset.fxq=low?'lite':'full';if(low)d.classList.add('lowgpu');})();</script>
+<link rel="stylesheet" href="../../assets/newbuilds/styles.css">
+<script src="../../assets/newbuilds/app.js" defer></script>
+</head>
+<body data-site="forge-athletics" style="--page-bg:url('../../assets/newbuilds/bg/forge-athletics-dashboard.svg');--brand:#ff6b2c;--brand-2:#ffd166">
+<div class="bg-image" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span></span></div>
+<header class="header"><div class="head-inner">
+<a class="brand" href="index.html"><span class="brand-mark">FA</span><span>Forge Athletics<span class="brand-small">Gym &amp; performance</span></span></a>
+<nav class="nav" aria-label="Primary"><a href="index.html">Home</a><a href="about.html">About</a><a href="programs.html">Programs</a><a href="trainers.html">Trainers</a><a href="schedule.html">Schedule</a><a href="membership.html">Membership</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a><span class="auth-pill" data-auth-only="user">Hi, <span data-user-name></span></span><a data-auth-only="user" href="dashboard.html">Dashboard</a><a data-auth-only="user" href="#" data-logout>Logout</a><a data-auth-only="guest" href="login.html">Login</a><a class="nav-cta" data-auth-only="guest" href="register.html">Register</a></nav>
+</div></header><main id="main">
+<section class="hero wrap"><div class="hero-grid">
+<div><p class="eyebrow">Gym &amp; performance · DASHBOARD</p><h1>Your <span class="accent">training desk</span>.</h1><p class="lede">Your bookings, membership requests and saved enquiries.</p>
+<div class="actions"><a class="btn" href="contact.html">Enquire now →</a><a class="btn btn-ghost" href="gallery.html">See the gallery</a></div>
+<div class="stats" style="margin-top:2.5rem"><div class="stat"><strong data-count="10">0</strong><span>connected pages</span></div><div class="stat"><strong data-count="100" data-suffix="%">0</strong><span>local assets</span></div><div class="stat"><strong data-count="24">0</strong><span>hours considered</span></div><div class="stat"><strong>01</strong><span>clear next step</span></div></div>
+</div>
+<div class="hero-visual reveal"><img src="../../assets/newbuilds/img/gym-hero.svg" alt="Forge Athletics"><div class="visual-label"><span>Forge Athletics</span><b>DASHBOARD</b></div></div>
+</div></section>
+<section class="section wrap">
+<div data-auth-required class="auth-required reveal"><p class="kicker">Sign in required</p><h2>Your dashboard is waiting.</h2><p class="lede">Sign in or create an account to see the requests you have saved.</p><div class="actions" style="justify-content:center"><a class="btn" href="login.html">Sign in</a><a class="btn btn-ghost" href="register.html">Create account</a></div></div>
+<div data-dashboard-content class="dashboard" style="display:none">
+<div class="dashboard-cards"><div class="stat"><strong data-record-count>0</strong><span>saved requests</span></div><div class="stat"><strong data-type-count>0</strong><span>request types</span></div><div class="stat"><strong>✓</strong><span>local persistence</span></div></div>
+<div class="table-wrap" data-records></div>
+</div></section><footer class="footer"><div class="wrap foot-inner"><span>FORGE ATHLETICS · GYM &AMP; PERFORMANCE</span><span><a href="index.html">Home</a> · <a href="contact.html">Contact</a> · <a href="dashboard.html">Dashboard</a></span></div></footer></main></body></html>

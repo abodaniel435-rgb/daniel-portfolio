@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#05080d"/><stop offset=".55" stop-color="#0c1620"/><stop offset="1" stop-color="#05080d"/></linearGradient>
+<pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="#4e9a57" stroke-opacity=".1"/></pattern>
+<filter id="soft"><feGaussianBlur stdDeviation="85"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#base)"/><circle cx="827" cy="218" r="294" fill="#4e9a57" opacity="0.07" filter="url(#soft)"/><circle cx="1295" cy="528" r="222" fill="#d6a53b" opacity="0.08" filter="url(#soft)"/><circle cx="1448" cy="596" r="206" fill="#4e9a57" opacity="0.09" filter="url(#soft)"/><rect width="1600" height="1000" fill="url(#grid)" opacity=".6"/><path d="M1113 665 q208 158 189 0" fill="none" stroke="#4e9a57" stroke-opacity="0.13" stroke-width="2"/><path d="M407 207 q165 -42 321 0" fill="none" stroke="#4e9a57" stroke-opacity="0.16" stroke-width="2"/><path d="M812 892 q137 -53 269 0" fill="none" stroke="#4e9a57" stroke-opacity="0.14" stroke-width="2"/><path d="M1062 530 q155 116 362 0" fill="none" stroke="#4e9a57" stroke-opacity="0.16" stroke-width="2"/><path d="M798 204 q174 -125 349 0" fill="none" stroke="#4e9a57" stroke-opacity="0.10" stroke-width="2"/><path d="M31 404 q160 -144 365 0" fill="none" stroke="#4e9a57" stroke-opacity="0.16" stroke-width="2"/><path d="M709 149 q250 -132 232 0" fill="none" stroke="#4e9a57" stroke-opacity="0.13" stroke-width="2"/>
+<text x="70" y="920" font-family="monospace" font-size="145" font-weight="700" fill="#4e9a57" opacity=".07">ABOSODION FARM</text>
+<text x="70" y="112" font-family="monospace" font-size="22" letter-spacing="7" fill="#4e9a57" opacity=".55">ABOUT / ABOSODION FARM</text>
+<path d="M70 130H1530" stroke="#4e9a57" stroke-opacity=".28"/>
+</svg>

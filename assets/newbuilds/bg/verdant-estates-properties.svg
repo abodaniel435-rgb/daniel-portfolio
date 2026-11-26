@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#05080d"/><stop offset=".55" stop-color="#0c1620"/><stop offset="1" stop-color="#05080d"/></linearGradient>
+<pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="#2f8f83" stroke-opacity=".1"/></pattern>
+<filter id="soft"><feGaussianBlur stdDeviation="85"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#base)"/><circle cx="1369" cy="735" r="363" fill="#2f8f83" opacity="0.08" filter="url(#soft)"/><circle cx="218" cy="207" r="374" fill="#d8a84a" opacity="0.10" filter="url(#soft)"/><circle cx="933" cy="163" r="181" fill="#2f8f83" opacity="0.09" filter="url(#soft)"/><rect width="1600" height="1000" fill="url(#grid)" opacity=".6"/><path d="M1337 243 q140 -143 227 0" fill="none" stroke="#2f8f83" stroke-opacity="0.15" stroke-width="2"/><path d="M626 285 q235 58 241 0" fill="none" stroke="#2f8f83" stroke-opacity="0.12" stroke-width="2"/><path d="M1215 192 q219 80 257 0" fill="none" stroke="#2f8f83" stroke-opacity="0.09" stroke-width="2"/><path d="M275 171 q176 48 274 0" fill="none" stroke="#2f8f83" stroke-opacity="0.11" stroke-width="2"/><path d="M441 832 q166 156 262 0" fill="none" stroke="#2f8f83" stroke-opacity="0.10" stroke-width="2"/><path d="M472 89 q252 -119 193 0" fill="none" stroke="#2f8f83" stroke-opacity="0.15" stroke-width="2"/><path d="M982 243 q223 -90 232 0" fill="none" stroke="#2f8f83" stroke-opacity="0.09" stroke-width="2"/>
+<text x="70" y="920" font-family="monospace" font-size="145" font-weight="700" fill="#2f8f83" opacity=".07">VERDANT ESTATES</text>
+<text x="70" y="112" font-family="monospace" font-size="22" letter-spacing="7" fill="#2f8f83" opacity=".55">PROPERTIES / VERDANT ESTATES</text>
+<path d="M70 130H1530" stroke="#2f8f83" stroke-opacity=".28"/>
+</svg>
