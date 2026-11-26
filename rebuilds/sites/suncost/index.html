@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-theme="dark" style="--site-accent:#e0932b">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A solar and battery sizing tool built around the question people actually face: does this system pay for itself against the petrol I burn every week, and when exactly does it cross over.">
+  <title>SunCost — rebuilt with TechPanta design intelligence</title>
+  <link rel="stylesheet" href="static/site.css">
+  <script src="static/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">SU</span>SunCost</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#desk">Live desk</a>
+        <a href="original/index.html">Classic tool</a>
+        <a href="api/health">API</a>
+        <a href="https://github.com/abodaniel435-rgb/daniel-portfolio/tree/main/demos/suncost">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="overview">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Energy · sizing tool · 2026</p>
+          <h1>SunCost</h1>
+          <p class="lede">Size the solar system, and prove it beats the generator.</p>
+          <p>A solar and battery sizing tool built around the question people actually face: does this system pay for itself against the petrol I burn every week, and when exactly does it cross over.</p>
+          <div class="actions">
+            <a class="btn" href="#desk">Open the live desk</a>
+            <a class="btn btn-ghost" href="api/records">View JSON records</a>
+            <a class="btn btn-ghost" href="original/index.html">Classic tool ↗</a>
+          </div>
+        </div>
+        <dl class="meta" aria-label="Project facts">
+          <div><dt>Category</dt><dd>Energy · sizing tool</dd></div>
+          <div><dt>Year</dt><dd>2026</dd></div>
+          <div><dt>Status</dt><dd>Live tool</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="does-title">
+      <p class="eyebrow">What it does</p>
+      <h2 id="does-title">Built to be useful, not just looked at.</h2>
+      <div class="grid" style="margin-top:var(--space-6)"><article class="card reveal"><span class="card-num">01</span><h3>Appliance-level load builder with presets and night-critical flag</h3></article>
+<article class="card reveal"><span class="card-num">02</span><h3>Panel, inverter and battery sizing from ten Nigerian sun-hour profiles</h3></article>
+<article class="card reveal"><span class="card-num">03</span><h3>Generator comparison with the cumulative-cost crossover month</h3></article>
+<article class="card reveal"><span class="card-num">04</span><h3>PAYG and part-payment financing modelled against outright purchase</h3></article></div>
+    </section>
+
+    <section class="section wrap" id="desk" aria-labelledby="desk-title">
+      <p class="eyebrow">Fullstack rebuild</p>
+      <h2 id="desk-title">A record you can actually keep.</h2>
+      <div class="desk" style="margin-top:var(--space-6)">
+        <div class="panel reveal">
+          <div class="panel-head"><h3>New record</h3><p>Stored in SQLite</p></div>
+          <form data-form>
+            <div class="field"><label for="title">Title</label><input id="title" name="title" required maxlength="120" placeholder="e.g. Lagos inspection"></div>
+            <div class="field"><label for="detail">Detail</label><textarea id="detail" name="detail" maxlength="500" placeholder="What happened, in plain words"></textarea></div>
+            <div class="field"><label for="amount">Amount (₦)</label><input id="amount" name="amount" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
+            <button class="btn" type="submit">Save record</button>
+            <p class="hint">The API validates input; nothing is written until it passes.</p>
+          </form>
+        </div>
+        <div class="panel reveal">
+          <div class="panel-head"><h3>Record ledger</h3><p data-count>Loading…</p></div>
+          <p class="live" data-live role="status" aria-live="polite"></p>
+          <div class="table-wrap">
+            <table>
+              <caption class="hint" style="text-align:left;padding-bottom:var(--space-3)">Persisted records — delete is immediate and confirmed</caption>
+              <thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Detail</th><th scope="col">Amount</th><th scope="col">Created / action</th></tr></thead>
+              <tbody data-records><tr><td class="empty" colspan="5">Loading records…</td></tr></tbody>
+            </table>
+          </div>
+          <p class="note" style="margin-top:var(--space-5)"><strong>Safety first:</strong> this desk only writes to its own local database. Deleting a row is reversible only by re-adding it, so the exact record is shown before you act.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="design-title">
+      <p class="eyebrow">Design decisions</p>
+      <h2 id="design-title">What changed from the original.</h2>
+      <ul class="card reveal" style="margin-top:var(--space-6);line-height:1.8"><li><strong>P1 · Hierarchy before spectacle.</strong> The headline, promise and one primary action are real HTML text before any effect.</li>
+<li><strong>P2 · Tokens first.</strong> Colour, type, spacing and motion are semantic custom properties; no one-off hex in components.</li>
+<li><strong>P3 · UI face + data face.</strong> A variable UI face carries prose; a monospaced face carries numbers, codes and records.</li>
+<li><strong>P5 · Spacing rhythm.</strong> Wrap, gutter and section rhythm are tokens, reused at desktop and mobile.</li>
+<li><strong>P6 · Motion encodes state.</strong> Reveal-on-view and hover are finite transitions; reduced-motion is respected.</li>
+<li><strong>P7 · Progressive enhancement.</strong> Semantic HTML works without JS; effects are opt-in via a .js class.</li>
+<li><strong>P9 · Visible reversibility.</strong> Every saved record can be deleted; the API confirms the exact action.</li>
+<li><strong>P10 · Structural accessibility.</strong> Skip link, landmarks, labels, native controls and visible focus are built in.</li>
+<li><strong>P11 · Localisation in the interface.</strong> Naira amounts and WAT timestamps are shown in the data surface, not a footnote.</li></ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>SunCost · rebuilt from the TechPanta evidence library</span>
+      <span class="mono">₦ naira · Africa/Lagos (WAT)</span>
+    </div>
+  </footer>
+</body>
+</html>
