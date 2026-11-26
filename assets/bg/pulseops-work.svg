@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#020913"/>
+    <stop offset=".52" stop-color="#071d33"/>
+    <stop offset="1" stop-color="#020913"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="82%" cy="12%" r="70%">
+    <stop offset="0" stop-color="#c9f45b" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#c9f45b" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+    <path d="M64 0H0V64" fill="none" stroke="#c9f45b" stroke-opacity=".16" stroke-width="1"/>
+  </pattern>
+  <filter id="soft"><feGaussianBlur stdDeviation="78"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#base)"/>
+<rect width="1600" height="1000" fill="url(#glow)"/>
+<circle cx="236" cy="281" r="246" fill="#c9f45b" opacity="0.12" filter="url(#soft)"/><circle cx="1176" cy="276" r="288" fill="#c9f45b" opacity="0.06" filter="url(#soft)"/><circle cx="424" cy="653" r="237" fill="#c9f45b" opacity="0.06" filter="url(#soft)"/>
+<rect width="1600" height="1000" fill="url(#grid)" opacity=".7"/>
+<g stroke="#c9f45b" stroke-width="1.4" fill="none"><path d="M1019 427 h205 l69 51 h126" stroke-opacity="0.19"/><circle cx="1019" cy="427" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M1194 711 h344 l117 65 h142" stroke-opacity="0.23"/><circle cx="1194" cy="711" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M899 624 h263 l113 72 h82" stroke-opacity="0.24"/><circle cx="899" cy="624" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M541 444 h336 l65 45 h182" stroke-opacity="0.20"/><circle cx="541" cy="444" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M1175 409 h297 l109 46 h186" stroke-opacity="0.19"/><circle cx="1175" cy="409" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M1087 723 h195 l87 -51 h116" stroke-opacity="0.12"/><circle cx="1087" cy="723" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M1420 129 h164 l55 -37 h197" stroke-opacity="0.19"/><circle cx="1420" cy="129" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M762 171 h354 l58 -40 h144" stroke-opacity="0.28"/><circle cx="762" cy="171" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M1068 544 h365 l119 -108 h144" stroke-opacity="0.15"/><circle cx="1068" cy="544" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/></g>
+<text x="70" y="925" font-family="monospace" font-size="160" font-weight="700" fill="#c9f45b" opacity=".075">PULSEOPS</text>
+<text x="70" y="112" font-family="monospace" font-size="24" letter-spacing="7" fill="#c9f45b" opacity=".62">WORK / PULSEOPS</text>
+<path d="M70 128 H1530" stroke="#c9f45b" stroke-opacity=".3"/>
+</svg>

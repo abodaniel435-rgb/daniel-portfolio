@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#020913"/>
+    <stop offset=".52" stop-color="#071d33"/>
+    <stop offset="1" stop-color="#020913"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="82%" cy="12%" r="70%">
+    <stop offset="0" stop-color="#8b5cf6" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+    <path d="M64 0H0V64" fill="none" stroke="#8b5cf6" stroke-opacity=".16" stroke-width="1"/>
+  </pattern>
+  <filter id="soft"><feGaussianBlur stdDeviation="78"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#base)"/>
+<rect width="1600" height="1000" fill="url(#glow)"/>
+<circle cx="610" cy="451" r="218" fill="#8b5cf6" opacity="0.10" filter="url(#soft)"/><circle cx="766" cy="348" r="249" fill="#8b5cf6" opacity="0.06" filter="url(#soft)"/><circle cx="277" cy="361" r="256" fill="#8b5cf6" opacity="0.08" filter="url(#soft)"/>
+<rect width="1600" height="1000" fill="url(#grid)" opacity=".7"/>
+<g stroke="#8b5cf6" stroke-width="1.4" fill="none"><path d="M928 740 h401 l45 48 h153" stroke-opacity="0.14"/><circle cx="928" cy="740" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M1239 694 h418 l82 106 h129" stroke-opacity="0.13"/><circle cx="1239" cy="694" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M749 530 h378 l61 -45 h199" stroke-opacity="0.23"/><circle cx="749" cy="530" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M358 107 h152 l66 35 h164" stroke-opacity="0.14"/><circle cx="358" cy="107" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M1343 439 h272 l90 52 h122" stroke-opacity="0.24"/><circle cx="1343" cy="439" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M1305 134 h384 l32 73 h159" stroke-opacity="0.17"/><circle cx="1305" cy="134" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M741 452 h296 l80 -84 h169" stroke-opacity="0.24"/><circle cx="741" cy="452" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M637 680 h402 l99 -103 h164" stroke-opacity="0.22"/><circle cx="637" cy="680" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M368 815 h325 l38 -51 h126" stroke-opacity="0.23"/><circle cx="368" cy="815" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/></g>
+<text x="70" y="925" font-family="monospace" font-size="160" font-weight="700" fill="#8b5cf6" opacity=".075">LEDGERLOOM</text>
+<text x="70" y="112" font-family="monospace" font-size="24" letter-spacing="7" fill="#8b5cf6" opacity=".62">CONTACT / LEDGERLOOM</text>
+<path d="M70 128 H1530" stroke="#8b5cf6" stroke-opacity=".3"/>
+</svg>

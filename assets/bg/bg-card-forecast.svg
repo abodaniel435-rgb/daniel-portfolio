@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#020913"/>
+    <stop offset=".52" stop-color="#071d33"/>
+    <stop offset="1" stop-color="#020913"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="82%" cy="12%" r="70%">
+    <stop offset="0" stop-color="#8b5cf6" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+    <path d="M64 0H0V64" fill="none" stroke="#8b5cf6" stroke-opacity=".16" stroke-width="1"/>
+  </pattern>
+  <filter id="soft"><feGaussianBlur stdDeviation="78"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#base)"/>
+<rect width="1600" height="1000" fill="url(#glow)"/>
+<circle cx="1383" cy="245" r="197" fill="#8b5cf6" opacity="0.10" filter="url(#soft)"/><circle cx="896" cy="347" r="303" fill="#8b5cf6" opacity="0.05" filter="url(#soft)"/><circle cx="233" cy="512" r="298" fill="#8b5cf6" opacity="0.05" filter="url(#soft)"/>
+<rect width="1600" height="1000" fill="url(#grid)" opacity=".7"/>
+<g stroke="#8b5cf6" stroke-width="1.4" fill="none"><path d="M790 375 h126 l89 95 h126" stroke-opacity="0.27"/><circle cx="790" cy="375" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M326 80 h218 l102 -100 h132" stroke-opacity="0.26"/><circle cx="326" cy="80" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M1306 487 h250 l119 72 h124" stroke-opacity="0.14"/><circle cx="1306" cy="487" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M468 710 h312 l86 -97 h197" stroke-opacity="0.13"/><circle cx="468" cy="710" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M1199 572 h382 l119 -98 h170" stroke-opacity="0.23"/><circle cx="1199" cy="572" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M193 322 h363 l94 66 h125" stroke-opacity="0.23"/><circle cx="193" cy="322" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M276 884 h213 l117 39 h103" stroke-opacity="0.17"/><circle cx="276" cy="884" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M485 94 h320 l86 -54 h190" stroke-opacity="0.16"/><circle cx="485" cy="94" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M1342 262 h245 l69 104 h91" stroke-opacity="0.13"/><circle cx="1342" cy="262" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/></g>
+<text x="70" y="925" font-family="monospace" font-size="160" font-weight="700" fill="#8b5cf6" opacity=".075">FORECAST</text>
+<text x="70" y="112" font-family="monospace" font-size="24" letter-spacing="7" fill="#8b5cf6" opacity=".62">CARD / FORECAST</text>
+<path d="M70 128 H1530" stroke="#8b5cf6" stroke-opacity=".3"/>
+</svg>

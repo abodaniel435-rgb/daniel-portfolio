@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#020913"/>
+    <stop offset=".52" stop-color="#071d33"/>
+    <stop offset="1" stop-color="#020913"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="82%" cy="12%" r="70%">
+    <stop offset="0" stop-color="#4ade80" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#4ade80" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+    <path d="M64 0H0V64" fill="none" stroke="#4ade80" stroke-opacity=".16" stroke-width="1"/>
+  </pattern>
+  <filter id="soft"><feGaussianBlur stdDeviation="78"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#base)"/>
+<rect width="1600" height="1000" fill="url(#glow)"/>
+<circle cx="1145" cy="243" r="183" fill="#4ade80" opacity="0.11" filter="url(#soft)"/><circle cx="687" cy="626" r="287" fill="#4ade80" opacity="0.09" filter="url(#soft)"/><circle cx="677" cy="555" r="210" fill="#4ade80" opacity="0.09" filter="url(#soft)"/>
+<rect width="1600" height="1000" fill="url(#grid)" opacity=".7"/>
+<g stroke="#4ade80" stroke-width="1.4" fill="none"><path d="M1442 337 h311 l50 57 h99" stroke-opacity="0.17"/><circle cx="1442" cy="337" r="3" fill="#4ade80" fill-opacity=".5" stroke="none"/><path d="M779 749 h352 l70 -108 h148" stroke-opacity="0.25"/><circle cx="779" cy="749" r="3" fill="#4ade80" fill-opacity=".5" stroke="none"/><path d="M1332 537 h225 l55 -108 h133" stroke-opacity="0.28"/><circle cx="1332" cy="537" r="3" fill="#4ade80" fill-opacity=".5" stroke="none"/><path d="M533 351 h142 l96 -38 h125" stroke-opacity="0.12"/><circle cx="533" cy="351" r="3" fill="#4ade80" fill-opacity=".5" stroke="none"/><path d="M1019 167 h327 l42 52 h106" stroke-opacity="0.26"/><circle cx="1019" cy="167" r="3" fill="#4ade80" fill-opacity=".5" stroke="none"/><path d="M530 173 h252 l61 -99 h139" stroke-opacity="0.29"/><circle cx="530" cy="173" r="3" fill="#4ade80" fill-opacity=".5" stroke="none"/><path d="M1469 122 h171 l33 110 h81" stroke-opacity="0.14"/><circle cx="1469" cy="122" r="3" fill="#4ade80" fill-opacity=".5" stroke="none"/><path d="M1408 677 h400 l71 100 h144" stroke-opacity="0.25"/><circle cx="1408" cy="677" r="3" fill="#4ade80" fill-opacity=".5" stroke="none"/><path d="M1085 357 h153 l75 -70 h132" stroke-opacity="0.12"/><circle cx="1085" cy="357" r="3" fill="#4ade80" fill-opacity=".5" stroke="none"/></g>
+<text x="70" y="925" font-family="monospace" font-size="160" font-weight="700" fill="#4ade80" opacity=".075">TERRALOOP</text>
+<text x="70" y="112" font-family="monospace" font-size="24" letter-spacing="7" fill="#4ade80" opacity=".62">FEATURED / TERRALOOP</text>
+<path d="M70 128 H1530" stroke="#4ade80" stroke-opacity=".3"/>
+</svg>

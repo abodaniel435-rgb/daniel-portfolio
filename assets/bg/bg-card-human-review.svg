@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#020913"/>
+    <stop offset=".52" stop-color="#071d33"/>
+    <stop offset="1" stop-color="#020913"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="82%" cy="12%" r="70%">
+    <stop offset="0" stop-color="#8b5cf6" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+    <path d="M64 0H0V64" fill="none" stroke="#8b5cf6" stroke-opacity=".16" stroke-width="1"/>
+  </pattern>
+  <filter id="soft"><feGaussianBlur stdDeviation="78"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#base)"/>
+<rect width="1600" height="1000" fill="url(#glow)"/>
+<circle cx="856" cy="187" r="232" fill="#8b5cf6" opacity="0.09" filter="url(#soft)"/><circle cx="247" cy="593" r="288" fill="#8b5cf6" opacity="0.06" filter="url(#soft)"/><circle cx="567" cy="209" r="200" fill="#8b5cf6" opacity="0.08" filter="url(#soft)"/>
+<rect width="1600" height="1000" fill="url(#grid)" opacity=".7"/>
+<g stroke="#8b5cf6" stroke-width="1.4" fill="none"><path d="M1408 811 h288 l69 81 h142" stroke-opacity="0.22"/><circle cx="1408" cy="811" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M514 562 h241 l99 73 h137" stroke-opacity="0.23"/><circle cx="514" cy="562" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M764 889 h145 l70 51 h169" stroke-opacity="0.15"/><circle cx="764" cy="889" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M17 446 h175 l39 56 h91" stroke-opacity="0.17"/><circle cx="17" cy="446" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M1142 235 h420 l61 -33 h173" stroke-opacity="0.21"/><circle cx="1142" cy="235" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M469 134 h401 l75 -94 h113" stroke-opacity="0.20"/><circle cx="469" cy="134" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M685 804 h319 l54 55 h176" stroke-opacity="0.28"/><circle cx="685" cy="804" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M1475 268 h225 l33 51 h137" stroke-opacity="0.14"/><circle cx="1475" cy="268" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/><path d="M624 671 h244 l85 76 h116" stroke-opacity="0.23"/><circle cx="624" cy="671" r="3" fill="#8b5cf6" fill-opacity=".5" stroke="none"/></g>
+<text x="70" y="925" font-family="monospace" font-size="160" font-weight="700" fill="#8b5cf6" opacity=".075">HUMAN-REVIEW</text>
+<text x="70" y="112" font-family="monospace" font-size="24" letter-spacing="7" fill="#8b5cf6" opacity=".62">CARD / HUMAN-REVIEW</text>
+<path d="M70 128 H1530" stroke="#8b5cf6" stroke-opacity=".3"/>
+</svg>

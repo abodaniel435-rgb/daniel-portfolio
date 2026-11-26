@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#020913"/>
+    <stop offset=".52" stop-color="#071d33"/>
+    <stop offset="1" stop-color="#020913"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="82%" cy="12%" r="70%">
+    <stop offset="0" stop-color="#38e1ff" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#38e1ff" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+    <path d="M64 0H0V64" fill="none" stroke="#38e1ff" stroke-opacity=".16" stroke-width="1"/>
+  </pattern>
+  <filter id="soft"><feGaussianBlur stdDeviation="78"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#base)"/>
+<rect width="1600" height="1000" fill="url(#glow)"/>
+<circle cx="1280" cy="640" r="304" fill="#38e1ff" opacity="0.09" filter="url(#soft)"/><circle cx="494" cy="718" r="233" fill="#38e1ff" opacity="0.12" filter="url(#soft)"/><circle cx="756" cy="285" r="340" fill="#38e1ff" opacity="0.05" filter="url(#soft)"/>
+<rect width="1600" height="1000" fill="url(#grid)" opacity=".7"/>
+<g stroke="#38e1ff" stroke-width="1.4" fill="none"><path d="M974 83 h189 l118 35 h125" stroke-opacity="0.27"/><circle cx="974" cy="83" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M1480 691 h143 l72 -45 h164" stroke-opacity="0.16"/><circle cx="1480" cy="691" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M621 474 h249 l94 66 h142" stroke-opacity="0.21"/><circle cx="621" cy="474" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M164 255 h327 l31 -47 h179" stroke-opacity="0.14"/><circle cx="164" cy="255" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M169 291 h178 l54 59 h95" stroke-opacity="0.20"/><circle cx="169" cy="291" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M303 359 h350 l74 -63 h90" stroke-opacity="0.24"/><circle cx="303" cy="359" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M907 880 h406 l114 -54 h189" stroke-opacity="0.29"/><circle cx="907" cy="880" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M173 541 h171 l49 49 h140" stroke-opacity="0.26"/><circle cx="173" cy="541" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M337 207 h179 l109 90 h118" stroke-opacity="0.29"/><circle cx="337" cy="207" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/></g>
+<text x="70" y="925" font-family="monospace" font-size="160" font-weight="700" fill="#38e1ff" opacity=".075">NOVAGRID</text>
+<text x="70" y="112" font-family="monospace" font-size="24" letter-spacing="7" fill="#38e1ff" opacity=".62">CONTACT / NOVAGRID</text>
+<path d="M70 128 H1530" stroke="#38e1ff" stroke-opacity=".3"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#020913"/>
+    <stop offset=".52" stop-color="#071d33"/>
+    <stop offset="1" stop-color="#020913"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="82%" cy="12%" r="70%">
+    <stop offset="0" stop-color="#c9f45b" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#c9f45b" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+    <path d="M64 0H0V64" fill="none" stroke="#c9f45b" stroke-opacity=".16" stroke-width="1"/>
+  </pattern>
+  <filter id="soft"><feGaussianBlur stdDeviation="78"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#base)"/>
+<rect width="1600" height="1000" fill="url(#glow)"/>
+<circle cx="872" cy="232" r="261" fill="#c9f45b" opacity="0.10" filter="url(#soft)"/><circle cx="797" cy="634" r="347" fill="#c9f45b" opacity="0.07" filter="url(#soft)"/><circle cx="1165" cy="641" r="358" fill="#c9f45b" opacity="0.09" filter="url(#soft)"/>
+<rect width="1600" height="1000" fill="url(#grid)" opacity=".7"/>
+<g stroke="#c9f45b" stroke-width="1.4" fill="none"><path d="M265 497 h241 l108 -50 h186" stroke-opacity="0.17"/><circle cx="265" cy="497" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M911 707 h262 l100 -91 h158" stroke-opacity="0.20"/><circle cx="911" cy="707" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M17 763 h404 l111 -47 h148" stroke-opacity="0.22"/><circle cx="17" cy="763" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M687 385 h184 l41 -79 h175" stroke-opacity="0.16"/><circle cx="687" cy="385" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M1015 431 h376 l50 -85 h170" stroke-opacity="0.22"/><circle cx="1015" cy="431" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M364 902 h382 l86 80 h151" stroke-opacity="0.18"/><circle cx="364" cy="902" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M808 199 h361 l54 57 h108" stroke-opacity="0.12"/><circle cx="808" cy="199" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M868 169 h410 l32 -66 h114" stroke-opacity="0.20"/><circle cx="868" cy="169" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M841 762 h273 l83 56 h136" stroke-opacity="0.19"/><circle cx="841" cy="762" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/></g>
+<text x="70" y="925" font-family="monospace" font-size="160" font-weight="700" fill="#c9f45b" opacity=".075">BOOK-A-WALKTHROUGH</text>
+<text x="70" y="112" font-family="monospace" font-size="24" letter-spacing="7" fill="#c9f45b" opacity=".62">CARD / BOOK-A-WALKTHROUGH</text>
+<path d="M70 128 H1530" stroke="#c9f45b" stroke-opacity=".3"/>
+</svg>

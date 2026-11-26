@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#020913"/>
+    <stop offset=".52" stop-color="#071d33"/>
+    <stop offset="1" stop-color="#020913"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="82%" cy="12%" r="70%">
+    <stop offset="0" stop-color="#c9f45b" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#c9f45b" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+    <path d="M64 0H0V64" fill="none" stroke="#c9f45b" stroke-opacity=".16" stroke-width="1"/>
+  </pattern>
+  <filter id="soft"><feGaussianBlur stdDeviation="78"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#base)"/>
+<rect width="1600" height="1000" fill="url(#glow)"/>
+<circle cx="1091" cy="810" r="170" fill="#c9f45b" opacity="0.07" filter="url(#soft)"/><circle cx="992" cy="631" r="354" fill="#c9f45b" opacity="0.07" filter="url(#soft)"/><circle cx="1051" cy="652" r="178" fill="#c9f45b" opacity="0.08" filter="url(#soft)"/>
+<rect width="1600" height="1000" fill="url(#grid)" opacity=".7"/>
+<g stroke="#c9f45b" stroke-width="1.4" fill="none"><path d="M307 733 h392 l83 97 h174" stroke-opacity="0.26"/><circle cx="307" cy="733" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M722 531 h260 l96 79 h93" stroke-opacity="0.21"/><circle cx="722" cy="531" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M1018 762 h169 l67 -31 h105" stroke-opacity="0.18"/><circle cx="1018" cy="762" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M258 470 h158 l117 38 h191" stroke-opacity="0.24"/><circle cx="258" cy="470" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M1375 759 h325 l108 -86 h177" stroke-opacity="0.17"/><circle cx="1375" cy="759" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M1218 142 h197 l36 96 h143" stroke-opacity="0.19"/><circle cx="1218" cy="142" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M1304 80 h253 l48 -89 h146" stroke-opacity="0.21"/><circle cx="1304" cy="80" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M902 445 h180 l113 46 h172" stroke-opacity="0.20"/><circle cx="902" cy="445" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M525 896 h343 l61 91 h182" stroke-opacity="0.13"/><circle cx="525" cy="896" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/></g>
+<text x="70" y="925" font-family="monospace" font-size="160" font-weight="700" fill="#c9f45b" opacity=".075">BRING-YOUR-DATA</text>
+<text x="70" y="112" font-family="monospace" font-size="24" letter-spacing="7" fill="#c9f45b" opacity=".62">CARD / BRING-YOUR-DATA</text>
+<path d="M70 128 H1530" stroke="#c9f45b" stroke-opacity=".3"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#020913"/>
+    <stop offset=".52" stop-color="#071d33"/>
+    <stop offset="1" stop-color="#020913"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="82%" cy="12%" r="70%">
+    <stop offset="0" stop-color="#38e1ff" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#38e1ff" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+    <path d="M64 0H0V64" fill="none" stroke="#38e1ff" stroke-opacity=".16" stroke-width="1"/>
+  </pattern>
+  <filter id="soft"><feGaussianBlur stdDeviation="78"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#base)"/>
+<rect width="1600" height="1000" fill="url(#glow)"/>
+<circle cx="542" cy="664" r="304" fill="#38e1ff" opacity="0.10" filter="url(#soft)"/><circle cx="780" cy="497" r="196" fill="#38e1ff" opacity="0.10" filter="url(#soft)"/><circle cx="853" cy="345" r="265" fill="#38e1ff" opacity="0.11" filter="url(#soft)"/>
+<rect width="1600" height="1000" fill="url(#grid)" opacity=".7"/>
+<g stroke="#38e1ff" stroke-width="1.4" fill="none"><path d="M863 308 h266 l79 -57 h129" stroke-opacity="0.14"/><circle cx="863" cy="308" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M465 653 h385 l71 -82 h127" stroke-opacity="0.21"/><circle cx="465" cy="653" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M1230 420 h226 l34 -102 h110" stroke-opacity="0.20"/><circle cx="1230" cy="420" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M712 296 h268 l105 -76 h107" stroke-opacity="0.21"/><circle cx="712" cy="296" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M411 93 h120 l76 -99 h118" stroke-opacity="0.27"/><circle cx="411" cy="93" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M443 347 h362 l70 78 h113" stroke-opacity="0.22"/><circle cx="443" cy="347" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M1053 323 h325 l45 77 h149" stroke-opacity="0.17"/><circle cx="1053" cy="323" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M1257 703 h337 l57 -51 h104" stroke-opacity="0.21"/><circle cx="1257" cy="703" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M603 441 h383 l74 -79 h166" stroke-opacity="0.16"/><circle cx="603" cy="441" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/></g>
+<text x="70" y="925" font-family="monospace" font-size="160" font-weight="700" fill="#38e1ff" opacity=".075">ZERO-DRAMA-DEPLOYS</text>
+<text x="70" y="112" font-family="monospace" font-size="24" letter-spacing="7" fill="#38e1ff" opacity=".62">CARD / ZERO-DRAMA-DEPLOYS</text>
+<path d="M70 128 H1530" stroke="#38e1ff" stroke-opacity=".3"/>
+</svg>

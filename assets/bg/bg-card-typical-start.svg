@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#020913"/>
+    <stop offset=".52" stop-color="#071d33"/>
+    <stop offset="1" stop-color="#020913"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="82%" cy="12%" r="70%">
+    <stop offset="0" stop-color="#f0b429" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#f0b429" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+    <path d="M64 0H0V64" fill="none" stroke="#f0b429" stroke-opacity=".16" stroke-width="1"/>
+  </pattern>
+  <filter id="soft"><feGaussianBlur stdDeviation="78"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#base)"/>
+<rect width="1600" height="1000" fill="url(#glow)"/>
+<circle cx="832" cy="227" r="172" fill="#f0b429" opacity="0.11" filter="url(#soft)"/><circle cx="974" cy="380" r="250" fill="#f0b429" opacity="0.06" filter="url(#soft)"/><circle cx="729" cy="716" r="225" fill="#f0b429" opacity="0.08" filter="url(#soft)"/>
+<rect width="1600" height="1000" fill="url(#grid)" opacity=".7"/>
+<g stroke="#f0b429" stroke-width="1.4" fill="none"><path d="M674 418 h360 l53 110 h198" stroke-opacity="0.29"/><circle cx="674" cy="418" r="3" fill="#f0b429" fill-opacity=".5" stroke="none"/><path d="M1029 716 h377 l80 44 h121" stroke-opacity="0.17"/><circle cx="1029" cy="716" r="3" fill="#f0b429" fill-opacity=".5" stroke="none"/><path d="M892 641 h161 l48 -68 h193" stroke-opacity="0.18"/><circle cx="892" cy="641" r="3" fill="#f0b429" fill-opacity=".5" stroke="none"/><path d="M172 371 h267 l85 83 h83" stroke-opacity="0.13"/><circle cx="172" cy="371" r="3" fill="#f0b429" fill-opacity=".5" stroke="none"/><path d="M1434 409 h279 l100 32 h194" stroke-opacity="0.14"/><circle cx="1434" cy="409" r="3" fill="#f0b429" fill-opacity=".5" stroke="none"/><path d="M1279 470 h269 l64 -97 h150" stroke-opacity="0.15"/><circle cx="1279" cy="470" r="3" fill="#f0b429" fill-opacity=".5" stroke="none"/><path d="M492 340 h273 l41 -107 h81" stroke-opacity="0.19"/><circle cx="492" cy="340" r="3" fill="#f0b429" fill-opacity=".5" stroke="none"/><path d="M133 362 h312 l91 -46 h82" stroke-opacity="0.27"/><circle cx="133" cy="362" r="3" fill="#f0b429" fill-opacity=".5" stroke="none"/><path d="M1447 412 h403 l39 -71 h83" stroke-opacity="0.23"/><circle cx="1447" cy="412" r="3" fill="#f0b429" fill-opacity=".5" stroke="none"/></g>
+<text x="70" y="925" font-family="monospace" font-size="160" font-weight="700" fill="#f0b429" opacity=".075">TYPICAL-START</text>
+<text x="70" y="112" font-family="monospace" font-size="24" letter-spacing="7" fill="#f0b429" opacity=".62">CARD / TYPICAL-START</text>
+<path d="M70 128 H1530" stroke="#f0b429" stroke-opacity=".3"/>
+</svg>

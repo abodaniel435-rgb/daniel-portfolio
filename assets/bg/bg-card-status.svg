@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#020913"/>
+    <stop offset=".52" stop-color="#071d33"/>
+    <stop offset="1" stop-color="#020913"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="82%" cy="12%" r="70%">
+    <stop offset="0" stop-color="#38e1ff" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#38e1ff" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+    <path d="M64 0H0V64" fill="none" stroke="#38e1ff" stroke-opacity=".16" stroke-width="1"/>
+  </pattern>
+  <filter id="soft"><feGaussianBlur stdDeviation="78"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#base)"/>
+<rect width="1600" height="1000" fill="url(#glow)"/>
+<circle cx="1028" cy="122" r="182" fill="#38e1ff" opacity="0.09" filter="url(#soft)"/><circle cx="208" cy="248" r="228" fill="#38e1ff" opacity="0.10" filter="url(#soft)"/><circle cx="991" cy="133" r="201" fill="#38e1ff" opacity="0.09" filter="url(#soft)"/>
+<rect width="1600" height="1000" fill="url(#grid)" opacity=".7"/>
+<g stroke="#38e1ff" stroke-width="1.4" fill="none"><path d="M1475 885 h304 l44 99 h189" stroke-opacity="0.29"/><circle cx="1475" cy="885" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M1318 853 h251 l60 -34 h108" stroke-opacity="0.16"/><circle cx="1318" cy="853" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M1216 189 h127 l99 -76 h146" stroke-opacity="0.23"/><circle cx="1216" cy="189" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M250 847 h384 l45 83 h177" stroke-opacity="0.26"/><circle cx="250" cy="847" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M720 841 h301 l81 67 h189" stroke-opacity="0.20"/><circle cx="720" cy="841" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M1354 659 h338 l52 95 h98" stroke-opacity="0.22"/><circle cx="1354" cy="659" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M1305 674 h217 l41 -61 h149" stroke-opacity="0.19"/><circle cx="1305" cy="674" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M471 428 h209 l33 -40 h163" stroke-opacity="0.18"/><circle cx="471" cy="428" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/><path d="M846 182 h340 l93 44 h139" stroke-opacity="0.15"/><circle cx="846" cy="182" r="3" fill="#38e1ff" fill-opacity=".5" stroke="none"/></g>
+<text x="70" y="925" font-family="monospace" font-size="160" font-weight="700" fill="#38e1ff" opacity=".075">STATUS</text>
+<text x="70" y="112" font-family="monospace" font-size="24" letter-spacing="7" fill="#38e1ff" opacity=".62">CARD / STATUS</text>
+<path d="M70 128 H1530" stroke="#38e1ff" stroke-opacity=".3"/>
+</svg>

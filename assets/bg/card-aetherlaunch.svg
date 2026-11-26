@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#020913"/>
+    <stop offset=".52" stop-color="#071d33"/>
+    <stop offset="1" stop-color="#020913"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="82%" cy="12%" r="70%">
+    <stop offset="0" stop-color="#f0b429" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#f0b429" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+    <path d="M64 0H0V64" fill="none" stroke="#f0b429" stroke-opacity=".16" stroke-width="1"/>
+  </pattern>
+  <filter id="soft"><feGaussianBlur stdDeviation="78"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#base)"/>
+<rect width="1600" height="1000" fill="url(#glow)"/>
+<circle cx="916" cy="687" r="270" fill="#f0b429" opacity="0.07" filter="url(#soft)"/><circle cx="1117" cy="365" r="340" fill="#f0b429" opacity="0.08" filter="url(#soft)"/><circle cx="868" cy="694" r="207" fill="#f0b429" opacity="0.09" filter="url(#soft)"/>
+<rect width="1600" height="1000" fill="url(#grid)" opacity=".7"/>
+<g stroke="#f0b429" stroke-width="1.4" fill="none"><path d="M864 842 h259 l80 44 h83" stroke-opacity="0.20"/><circle cx="864" cy="842" r="3" fill="#f0b429" fill-opacity=".5" stroke="none"/><path d="M344 312 h145 l42 74 h192" stroke-opacity="0.25"/><circle cx="344" cy="312" r="3" fill="#f0b429" fill-opacity=".5" stroke="none"/><path d="M1438 335 h350 l38 -52 h200" stroke-opacity="0.24"/><circle cx="1438" cy="335" r="3" fill="#f0b429" fill-opacity=".5" stroke="none"/><path d="M738 905 h186 l111 70 h81" stroke-opacity="0.20"/><circle cx="738" cy="905" r="3" fill="#f0b429" fill-opacity=".5" stroke="none"/><path d="M1231 693 h190 l93 -72 h132" stroke-opacity="0.27"/><circle cx="1231" cy="693" r="3" fill="#f0b429" fill-opacity=".5" stroke="none"/><path d="M235 514 h229 l110 86 h167" stroke-opacity="0.14"/><circle cx="235" cy="514" r="3" fill="#f0b429" fill-opacity=".5" stroke="none"/><path d="M456 648 h302 l75 90 h113" stroke-opacity="0.26"/><circle cx="456" cy="648" r="3" fill="#f0b429" fill-opacity=".5" stroke="none"/><path d="M267 765 h225 l100 -40 h89" stroke-opacity="0.24"/><circle cx="267" cy="765" r="3" fill="#f0b429" fill-opacity=".5" stroke="none"/><path d="M553 166 h363 l104 109 h164" stroke-opacity="0.19"/><circle cx="553" cy="166" r="3" fill="#f0b429" fill-opacity=".5" stroke="none"/></g>
+<text x="70" y="925" font-family="monospace" font-size="160" font-weight="700" fill="#f0b429" opacity=".075">AETHERLAUNCH</text>
+<text x="70" y="112" font-family="monospace" font-size="24" letter-spacing="7" fill="#f0b429" opacity=".62">FEATURED / AETHERLAUNCH</text>
+<path d="M70 128 H1530" stroke="#f0b429" stroke-opacity=".3"/>
+</svg>

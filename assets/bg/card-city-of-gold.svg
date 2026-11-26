@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#020913"/>
+    <stop offset=".52" stop-color="#071d33"/>
+    <stop offset="1" stop-color="#020913"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="82%" cy="12%" r="70%">
+    <stop offset="0" stop-color="#c9f45b" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#c9f45b" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+    <path d="M64 0H0V64" fill="none" stroke="#c9f45b" stroke-opacity=".16" stroke-width="1"/>
+  </pattern>
+  <filter id="soft"><feGaussianBlur stdDeviation="78"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#base)"/>
+<rect width="1600" height="1000" fill="url(#glow)"/>
+<circle cx="448" cy="171" r="235" fill="#c9f45b" opacity="0.10" filter="url(#soft)"/><circle cx="1411" cy="589" r="268" fill="#c9f45b" opacity="0.10" filter="url(#soft)"/><circle cx="1320" cy="730" r="269" fill="#c9f45b" opacity="0.07" filter="url(#soft)"/>
+<rect width="1600" height="1000" fill="url(#grid)" opacity=".7"/>
+<g stroke="#c9f45b" stroke-width="1.4" fill="none"><path d="M948 705 h129 l34 104 h170" stroke-opacity="0.16"/><circle cx="948" cy="705" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M1100 106 h263 l68 -110 h199" stroke-opacity="0.19"/><circle cx="1100" cy="106" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M617 805 h294 l38 -84 h169" stroke-opacity="0.13"/><circle cx="617" cy="805" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M852 308 h336 l92 -62 h186" stroke-opacity="0.25"/><circle cx="852" cy="308" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M1283 767 h255 l67 -78 h142" stroke-opacity="0.23"/><circle cx="1283" cy="767" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M10 805 h144 l105 80 h177" stroke-opacity="0.26"/><circle cx="10" cy="805" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M438 453 h293 l93 35 h83" stroke-opacity="0.14"/><circle cx="438" cy="453" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M268 455 h246 l38 -82 h102" stroke-opacity="0.14"/><circle cx="268" cy="455" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/><path d="M1127 830 h315 l43 96 h155" stroke-opacity="0.15"/><circle cx="1127" cy="830" r="3" fill="#c9f45b" fill-opacity=".5" stroke="none"/></g>
+<text x="70" y="925" font-family="monospace" font-size="160" font-weight="700" fill="#c9f45b" opacity=".075">CITY OF GOLD ESTATES</text>
+<text x="70" y="112" font-family="monospace" font-size="24" letter-spacing="7" fill="#c9f45b" opacity=".62">FEATURED / CITY OF GOLD ESTATES</text>
+<path d="M70 128 H1530" stroke="#c9f45b" stroke-opacity=".3"/>
+</svg>
