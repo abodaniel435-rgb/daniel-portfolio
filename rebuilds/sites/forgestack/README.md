@@ -8,7 +8,7 @@
   JSON API (`/api/records`) -> SQLite (`data/records.db`). Records persist across restarts.
 - Kept the project's own purpose and copy from `projects.json`; nothing was invented about features
   that were not already claimed by the source portfolio.
-- Excluded: CurrenSee (not touched, as requested).
+- CurrenSee is included again at the user's request; no project is excluded.
 
 
 ## Design rules applied

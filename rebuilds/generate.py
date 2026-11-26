@@ -1,4 +1,4 @@
-"""Generate TechPanta-informed, fullstack rebuilds of every project except CurrenSee.
+"""Generate TechPanta-informed, fullstack rebuilds of all 28 portfolio projects.
 
 Input:  portfolio_rebuild/projects.json (extracted from the upstream registry)
 Output: portfolio_rebuild/sites/<slug>/  (self-contained FastAPI + SQLite site)
@@ -13,18 +13,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SHARED = ROOT / "shared"
 PROJECTS = json.loads((ROOT / "projects.json").read_text(encoding="utf-8"))
-SKIP = {"currensee"}
+SKIP = set()  # CurrenSee restored at the user's request.
 
 PRINCIPLES = [
-    ("P1", "Hierarchy before spectacle", "The headline, promise and one primary action are real HTML text before any effect."),
-    ("P2", "Tokens first", "Colour, type, spacing and motion are semantic custom properties; no one-off hex in components."),
-    ("P3", "UI face + data face", "A variable UI face carries prose; a monospaced face carries numbers, codes and records."),
-    ("P5", "Spacing rhythm", "Wrap, gutter and section rhythm are tokens, reused at desktop and mobile."),
-    ("P6", "Motion encodes state", "Reveal-on-view and hover are finite transitions; reduced-motion is respected."),
-    ("P7", "Progressive enhancement", "Semantic HTML works without JS; effects are opt-in via a .js class."),
-    ("P9", "Visible reversibility", "Every saved record can be deleted; the API confirms the exact action."),
-    ("P10", "Structural accessibility", "Skip link, landmarks, labels, native controls and visible focus are built in."),
-    ("P11", "Localisation in the interface", "Naira amounts and WAT timestamps are shown in the data surface, not a footnote."),
+    ("P1", "Hierarchy before spectacle", "The promise and primary action are real HTML text; the HUD frames them instead of carrying them."),
+    ("P2", "Tokens first", "Three-step canvas, cyan signal, rim line, clipped corners and rhythm are semantic tokens, never one-off values."),
+    ("P3", "UI + HUD + mono faces", "A variable UI face carries prose, an angular face carries labels, and a monospace face carries every number and record."),
+    ("P4", "Colour by task density", "Data and tool surfaces use the dark instrument canvas; commerce and community use the light canvas with the same HUD grammar."),
+    ("P5", "Spacing rhythm", "A 1328px wrap, 24px gutters and 72–96px sections are tokens, reused at desktop and mobile."),
+    ("P6", "Motion encodes state", "A scroll-linked HUD rail, reveal-in, state-saved and low-gpu gating replace decorative loops; reduced-motion is respected."),
+    ("P7", "Progressive enhancement", "A blocking classic script sets data-fxq before paint; semantic HTML and the static fallback work without JS."),
+    ("P8", "Image discipline", "No decorative images are introduced; original AVIF/WebP assets stay in the preserved tool rather than being duplicated."),
+    ("P9", "Visible reversibility", "Every saved record is shown by ID, amount and date before the exact row can be deleted."),
+    ("P10", "Structural accessibility", "Skip link, landmarks, labels, native controls, aria-live and visible focus are built in."),
+    ("P11", "Localisation in the interface", "₦ amounts and WAT framing sit in the primary data surface, not in a footnote."),
 ]
 
 
@@ -54,14 +56,31 @@ def html_for(project: dict, has_original: bool = False) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{summary}">
   <title>{name} — rebuilt with TechPanta design intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    /* TechPanta-style pre-paint capability gate (P7). */
+    (function () {{
+      var d = document.documentElement;
+      var low = (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
+        (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
+        (navigator.connection && navigator.connection.saveData);
+      d.dataset.fxq = low ? "lite" : "full";
+      if (low) d.classList.add("lowgpu");
+    }})();
+  </script>
   <link rel="stylesheet" href="static/site.css">
   <script src="static/site.js" defer></script>
 </head>
 <body>
+  <div class="hud-progress" aria-hidden="true"><span></span></div>
+  <div class="grid-field" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-head">
     <div class="wrap head-inner">
       <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">{project['slug'][:2].upper()}</span>{name}</a>
+      <span class="hud-code">SYS/{project['slug'].upper()}</span>
       <nav class="nav" aria-label="Primary">
         <a href="#overview">Overview</a>
         <a href="#desk">Live desk</a>
@@ -91,6 +110,12 @@ def html_for(project: dict, has_original: bool = False) -> str:
           <div><dt>Year</dt><dd>{project.get('year', '—')}</dd></div>
           <div><dt>Status</dt><dd>{project.get('status', '—')}</dd></div>
         </dl>
+      </div>
+      <div class="signal" aria-label="Rebuild signals">
+        <div><b>28</b> PROJECTS IN REGISTRY</div>
+        <div><b>LOCAL</b> SQLite API ONLINE</div>
+        <div><b>WAT</b> Lagos / Africa</div>
+        <div><b>FXQ</b> full / lite capability gate</div>
       </div>
     </section>
 
@@ -186,7 +211,7 @@ def readme(project: dict, has_original: bool = False) -> str:
   JSON API (`/api/records`) -> SQLite (`data/records.db`). Records persist across restarts.
 - Kept the project's own purpose and copy from `projects.json`; nothing was invented about features
   that were not already claimed by the source portfolio.
-- Excluded: CurrenSee (not touched, as requested).{preserved}
+- CurrenSee is included again at the user's request; no project is excluded.{preserved}
 
 ## Design rules applied
 P1 hierarchy before spectacle · P2 tokens first · P3 UI + mono data faces · P4 colour by task
@@ -269,7 +294,7 @@ if __name__ == "__main__":
 '''
     (ROOT / "portal.py").write_text(portal, encoding="utf-8")
     (SHARED / "__init__.py").write_text('"""Shared rebuild library."""\n', encoding="utf-8")
-    print(f"generated {len(built)} sites (skipped: {', '.join(sorted(SKIP))})")
+    print(f"generated {len(built)} sites (all portfolio projects, including CurrenSee)")
     for project in built:
         print(f"  {project['slug']:<20} theme={theme_for(project):<5} {project['name']}")
 

@@ -1,0 +1,136 @@
+/* TechPanta-layer for the portfolio shell.
+   Loaded after styles.css. Reproduces the observed TechPanta grammar:
+   three-step dark canvas, cyan signal, angular/HUD labels, mono data, rim lines,
+   clipped corners, scroll-linked HUD rail and a low-GPU/reduced-motion gate.
+
+   Evidence: design_intelligence/research/techpanta_synthesis.md §5. */
+
+:root {
+  --paper: #021224;
+  --paper-bright: #031e36;
+  --canvas-2: #0a1f45;
+  --ink: #eafcff;
+  --ink-soft: #9fb8c9;
+  --ink-dim: #6c8a9e;
+  --lime: #38e1ff;
+  --lime-dark: #38e1ff;
+  --coral: #f0b429;
+  --blue: #38e1ff;
+  --muted: #6c8a9e;
+  --line: rgba(56, 225, 255, 0.24);
+  --rim: rgba(56, 225, 255, 0.34);
+  --hud: #38e1ff;
+  --hud-soft: rgba(56, 225, 255, 0.12);
+  --shell: 1328px;
+  --clip: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+html { background: var(--paper); }
+body {
+  color: var(--ink);
+  font-family: "Saira", "DM Sans", sans-serif;
+  background:
+    linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px) 0 0 / 64px 64px,
+    var(--paper);
+}
+body::after {
+  content: "";
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(circle at 82% 8%, var(--hud-soft), transparent 46%);
+}
+
+/* P6 — HUD rail */
+.hud-progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 90; }
+.hud-progress span { display: block; height: 100%; width: calc(var(--scroll, 0) * 100%); background: var(--hud); box-shadow: 0 0 14px var(--hud); }
+@supports (animation-timeline: scroll()) {
+  .hud-progress span { animation: hud-track linear both; animation-timeline: scroll(root); }
+  @keyframes hud-track { from { width: 0 } to { width: 100% } }
+}
+
+/* P7 — downgrade */
+html[data-fxq="lite"] .bg-plate,
+html.lowgpu .bg-plate,
+html[data-fxq="lite"] .hud-progress,
+html.lowgpu .hud-progress { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Header HUD */
+.site-header { background: rgba(2, 18, 36, 0.9); border-bottom: 1px solid var(--rim); backdrop-filter: blur(14px); }
+.nav-shell { max-width: var(--shell); }
+.wordmark, .wordmark.footer-mark { color: var(--ink); font-family: "Chakra Petch", "Space Grotesk", sans-serif; letter-spacing: .04em; }
+.wordmark-mark { background: var(--hud); color: var(--paper); clip-path: var(--clip); }
+.wordmark-dot { color: var(--hud); }
+.hud-code { margin-left: .8rem; border: 1px solid var(--rim); color: var(--hud); font: .68rem "JetBrains Mono", "DM Mono", monospace; letter-spacing: .12em; padding: .18rem .45rem; clip-path: var(--clip); }
+@media (max-width: 760px) { .hud-code { display: none; } }
+.site-nav a { color: var(--ink-soft); font-family: "JetBrains Mono", "DM Mono", monospace; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+.site-nav a:hover { color: var(--hud); }
+.site-nav .nav-contact { border-color: var(--rim); color: var(--hud); }
+.menu-icon i { background: var(--hud); }
+
+/* Hero — text first, HUD proof second */
+.hero { background: transparent; }
+.hero-inner { max-width: var(--shell); }
+.eyebrow, .eyebrow-dark { color: var(--hud); font-family: "JetBrains Mono", "DM Mono", monospace; letter-spacing: .16em; }
+.eyebrow::before { content: "▸ "; }
+.status-dot { background: var(--hud); box-shadow: 0 0 12px var(--hud); }
+.hero h1 { font-family: "Chakra Petch", "Space Grotesk", sans-serif; color: var(--ink); letter-spacing: -.035em; }
+.hero-period, .hero h1 span { color: var(--hud); }
+.hero-description { color: var(--ink-soft); }
+.hero-proof { border-top: 1px solid var(--rim); padding-top: 1.1rem; }
+.hero-proof > div { background: rgba(3, 30, 54, 0.72); border: 1px solid var(--rim); clip-path: var(--clip); padding: .7rem .9rem; }
+.hero-proof strong { font-family: "JetBrains Mono", "DM Mono", monospace; color: var(--hud); }
+.hero-proof span { color: var(--ink-dim); font-family: "JetBrains Mono", "DM Mono", monospace; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; }
+.button, .button-bright { background: var(--hud); color: var(--paper); border: 0; clip-path: var(--clip); font-family: "Chakra Petch", "Space Grotesk", sans-serif; }
+.button:hover { box-shadow: 0 0 24px var(--hud-soft); }
+.text-link, .contact-link { color: var(--hud); }
+.scroll-cue, .scroll-line { color: var(--hud); border-color: var(--rim); }
+
+/* Hero art as instrument screens */
+.hero-art { background: transparent; }
+.art-orbit { border-color: var(--rim); }
+.screen { background: var(--canvas-2); border: 1px solid var(--rim); clip-path: var(--clip); box-shadow: 0 0 40px rgba(2, 18, 36, .6); }
+.screen figcaption { background: rgba(2, 18, 36, .9); color: var(--ink-soft); font-family: "JetBrains Mono", "DM Mono", monospace; }
+.screen figcaption span { color: var(--hud); }
+.screen figcaption b { color: var(--ink); }
+.art-index { color: var(--hud); font-family: "JetBrains Mono", "DM Mono", monospace; }
+
+/* Sections and cards */
+.section-pad { background: transparent; }
+.section-heading, .section-intro h2, .about-section h2, .contact-section h2 { color: var(--ink); font-family: "Chakra Petch", "Space Grotesk", sans-serif; }
+.section-intro p, .about-copy p, .work-note { color: var(--ink-soft); }
+.filter-bar { background: rgba(3, 30, 54, .7); border: 1px solid var(--rim); }
+.filter-label { color: var(--hud); font-family: "JetBrains Mono", "DM Mono", monospace; }
+.filter-button { background: transparent; color: var(--ink-soft); border: 1px solid var(--rim); font-family: "JetBrains Mono", "DM Mono", monospace; }
+.filter-button.is-active, .filter-button[aria-pressed="true"] { background: var(--hud); color: var(--paper); border-color: var(--hud); }
+.band-head h3 { color: var(--ink); font-family: "Chakra Petch", "Space Grotesk", sans-serif; }
+.band-head p, .band-count { color: var(--ink-dim); font-family: "JetBrains Mono", "DM Mono", monospace; }
+
+.project-card { background: rgba(3, 30, 54, .82); border: 1px solid var(--rim); clip-path: var(--clip); }
+.project-card:hover { border-color: var(--hud); box-shadow: 0 0 28px var(--hud-soft); transform: translateY(-3px); }
+.project-image { background: var(--canvas-2); }
+.project-meta, .project-tags span, .image-open { color: var(--ink-dim); font-family: "JetBrains Mono", "DM Mono", monospace; font-size: .72rem; letter-spacing: .05em; }
+.project-meta .status { color: var(--hud); }
+.project-title-row h3 { color: var(--ink); font-family: "Chakra Petch", "Space Grotesk", sans-serif; }
+.project-arrow, .project-case { color: var(--hud); }
+.card-copy p { color: var(--ink-soft); }
+.project-fallback { color: var(--hud); font-family: "JetBrains Mono", "DM Mono", monospace; }
+
+/* About / contact */
+.about-shell, .contact-shell { background: rgba(3, 30, 54, .72); border: 1px solid var(--rim); clip-path: var(--clip); }
+.about-label, .note-mark { color: var(--hud); font-family: "JetBrains Mono", "DM Mono", monospace; }
+.capability-list li { border-bottom: 1px solid var(--line); color: var(--ink-soft); }
+.about-stamp { border-color: var(--rim); color: var(--hud); font-family: "JetBrains Mono", "DM Mono", monospace; }
+.site-footer { background: rgba(2, 18, 36, .9); border-top: 1px solid var(--rim); color: var(--ink-dim); }
+.back-top { color: var(--hud); font-family: "JetBrains Mono", "DM Mono", monospace; }
+.skip-link { background: var(--hud); color: var(--paper); font-family: "JetBrains Mono", "DM Mono", monospace; }
+
+/* State-named reveal */
+@keyframes hud-reveal { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+.js .reveal.in { animation: hud-reveal 420ms cubic-bezier(.2,.7,.2,1) both; }
+
+@media (max-width: 980px) {
+  .screen { clip-path: none; }
+}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-theme="dark" style="--site-accent:#86c9e4">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A currency intelligence workspace for monitoring rates, setting targets, and keeping conversion activity organised.">
+  <title>CurrenSee — rebuilt with TechPanta design intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    /* TechPanta-style pre-paint capability gate (P7). */
+    (function () {
+      var d = document.documentElement;
+      var low = (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
+        (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
+        (navigator.connection && navigator.connection.saveData);
+      d.dataset.fxq = low ? "lite" : "full";
+      if (low) d.classList.add("lowgpu");
+    })();
+  </script>
+  <link rel="stylesheet" href="static/site.css">
+  <script src="static/site.js" defer></script>
+</head>
+<body>
+  <div class="hud-progress" aria-hidden="true"><span></span></div>
+  <div class="grid-field" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">CU</span>CurrenSee</a>
+      <span class="hud-code">SYS/CURRENSEE</span>
+      <nav class="nav" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#desk">Live desk</a>
+        
+        <a href="api/health">API</a>
+        <a href="../">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="overview">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Fintech · 2025</p>
+          <h1>CurrenSee</h1>
+          <p class="lede">A calmer workspace for watching currency move.</p>
+          <p>A currency intelligence workspace for monitoring rates, setting targets, and keeping conversion activity organised.</p>
+          <div class="actions">
+            <a class="btn" href="#desk">Open the live desk</a>
+            <a class="btn btn-ghost" href="api/records">View JSON records</a>
+            
+          </div>
+        </div>
+        <dl class="meta" aria-label="Project facts">
+          <div><dt>Category</dt><dd>Fintech</dd></div>
+          <div><dt>Year</dt><dd>2025</dd></div>
+          <div><dt>Status</dt><dd>Live site</dd></div>
+        </dl>
+      </div>
+      <div class="signal" aria-label="Rebuild signals">
+        <div><b>28</b> PROJECTS IN REGISTRY</div>
+        <div><b>LOCAL</b> SQLite API ONLINE</div>
+        <div><b>WAT</b> Lagos / Africa</div>
+        <div><b>FXQ</b> full / lite capability gate</div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="does-title">
+      <p class="eyebrow">What it does</p>
+      <h2 id="does-title">Built to be useful, not just looked at.</h2>
+      <div class="grid" style="margin-top:var(--space-6)"><article class="card reveal"><span class="card-num">01</span><h3>Live rate cards for the major pairs</h3></article>
+<article class="card reveal"><span class="card-num">02</span><h3>Per-pair target rates with visual proximity</h3></article>
+<article class="card reveal"><span class="card-num">03</span><h3>Conversion calculator with clear output</h3></article>
+<article class="card reveal"><span class="card-num">04</span><h3>Saved activity history for repeat decisions</h3></article></div>
+    </section>
+
+    <section class="section wrap" id="desk" aria-labelledby="desk-title">
+      <p class="eyebrow">Fullstack rebuild</p>
+      <h2 id="desk-title">A record you can actually keep.</h2>
+      <div class="desk" style="margin-top:var(--space-6)">
+        <div class="panel reveal">
+          <div class="panel-head"><h3>New record</h3><p>Stored in SQLite</p></div>
+          <form data-form>
+            <div class="field"><label for="title">Title</label><input id="title" name="title" required maxlength="120" placeholder="e.g. Lagos inspection"></div>
+            <div class="field"><label for="detail">Detail</label><textarea id="detail" name="detail" maxlength="500" placeholder="What happened, in plain words"></textarea></div>
+            <div class="field"><label for="amount">Amount (₦)</label><input id="amount" name="amount" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
+            <button class="btn" type="submit">Save record</button>
+            <p class="hint">The API validates input; nothing is written until it passes.</p>
+          </form>
+        </div>
+        <div class="panel reveal">
+          <div class="panel-head"><h3>Record ledger</h3><p data-count>Loading…</p></div>
+          <p class="live" data-live role="status" aria-live="polite"></p>
+          <div class="table-wrap">
+            <table>
+              <caption class="hint" style="text-align:left;padding-bottom:var(--space-3)">Persisted records — delete is immediate and confirmed</caption>
+              <thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Detail</th><th scope="col">Amount</th><th scope="col">Created / action</th></tr></thead>
+              <tbody data-records><tr><td class="empty" colspan="5">Loading records…</td></tr></tbody>
+            </table>
+          </div>
+          <p class="note" style="margin-top:var(--space-5)"><strong>Safety first:</strong> this desk only writes to its own local database. Deleting a row is reversible only by re-adding it, so the exact record is shown before you act.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="design-title">
+      <p class="eyebrow">Design decisions</p>
+      <h2 id="design-title">What changed from the original.</h2>
+      <ul class="card reveal" style="margin-top:var(--space-6);line-height:1.8"><li><strong>P1 · Hierarchy before spectacle.</strong> The promise and primary action are real HTML text; the HUD frames them instead of carrying them.</li>
+<li><strong>P2 · Tokens first.</strong> Three-step canvas, cyan signal, rim line, clipped corners and rhythm are semantic tokens, never one-off values.</li>
+<li><strong>P3 · UI + HUD + mono faces.</strong> A variable UI face carries prose, an angular face carries labels, and a monospace face carries every number and record.</li>
+<li><strong>P4 · Colour by task density.</strong> Data and tool surfaces use the dark instrument canvas; commerce and community use the light canvas with the same HUD grammar.</li>
+<li><strong>P5 · Spacing rhythm.</strong> A 1328px wrap, 24px gutters and 72–96px sections are tokens, reused at desktop and mobile.</li>
+<li><strong>P6 · Motion encodes state.</strong> A scroll-linked HUD rail, reveal-in, state-saved and low-gpu gating replace decorative loops; reduced-motion is respected.</li>
+<li><strong>P7 · Progressive enhancement.</strong> A blocking classic script sets data-fxq before paint; semantic HTML and the static fallback work without JS.</li>
+<li><strong>P8 · Image discipline.</strong> No decorative images are introduced; original AVIF/WebP assets stay in the preserved tool rather than being duplicated.</li>
+<li><strong>P9 · Visible reversibility.</strong> Every saved record is shown by ID, amount and date before the exact row can be deleted.</li>
+<li><strong>P10 · Structural accessibility.</strong> Skip link, landmarks, labels, native controls, aria-live and visible focus are built in.</li>
+<li><strong>P11 · Localisation in the interface.</strong> ₦ amounts and WAT framing sit in the primary data surface, not in a footnote.</li></ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>CurrenSee · rebuilt from the TechPanta evidence library</span>
+      <span class="mono">₦ naira · Africa/Lagos (WAT)</span>
+    </div>
+  </footer>
+</body>
+</html>

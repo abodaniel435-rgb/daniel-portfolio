@@ -5,10 +5,27 @@
 
   document.documentElement.classList.add("js");
 
+  /* P6 — HUD progress fallback when CSS scroll timelines are unsupported. */
+  var progress = document.querySelector(".hud-progress span");
+  function updateProgress() {
+    if (!progress) return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    document.documentElement.style.setProperty("--scroll", ratio.toFixed(3));
+  }
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress);
+  updateProgress();
+
   var live = document.querySelector("[data-live]");
   function announce(message) {
     if (!live) return;
     live.textContent = message;
+    live.classList.remove("saved");
+    if (message.indexOf("Saved") === 0) {
+      void live.offsetWidth;
+      live.classList.add("saved");
+    }
   }
 
   /* P6 — reveal encodes "entered viewport", never an endless loop. */

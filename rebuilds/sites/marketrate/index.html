@@ -5,14 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A commodity price reference with the maths sellers actually need: crate, mudu and bag converted to naira per kilogram, the farm-gate to city-retail trail, seasonal indices, and a break-even load for hauling goods between markets.">
   <title>MarketRate — rebuilt with TechPanta design intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    /* TechPanta-style pre-paint capability gate (P7). */
+    (function () {
+      var d = document.documentElement;
+      var low = (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
+        (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
+        (navigator.connection && navigator.connection.saveData);
+      d.dataset.fxq = low ? "lite" : "full";
+      if (low) d.classList.add("lowgpu");
+    })();
+  </script>
   <link rel="stylesheet" href="static/site.css">
   <script src="static/site.js" defer></script>
 </head>
 <body>
+  <div class="hud-progress" aria-hidden="true"><span></span></div>
+  <div class="grid-field" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-head">
     <div class="wrap head-inner">
       <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">MA</span>MarketRate</a>
+      <span class="hud-code">SYS/MARKETRATE</span>
       <nav class="nav" aria-label="Primary">
         <a href="#overview">Overview</a>
         <a href="#desk">Live desk</a>
@@ -42,6 +59,12 @@
           <div><dt>Year</dt><dd>2026</dd></div>
           <div><dt>Status</dt><dd>Live tool</dd></div>
         </dl>
+      </div>
+      <div class="signal" aria-label="Rebuild signals">
+        <div><b>28</b> PROJECTS IN REGISTRY</div>
+        <div><b>LOCAL</b> SQLite API ONLINE</div>
+        <div><b>WAT</b> Lagos / Africa</div>
+        <div><b>FXQ</b> full / lite capability gate</div>
       </div>
     </section>
 
@@ -86,15 +109,17 @@
     <section class="section wrap" aria-labelledby="design-title">
       <p class="eyebrow">Design decisions</p>
       <h2 id="design-title">What changed from the original.</h2>
-      <ul class="card reveal" style="margin-top:var(--space-6);line-height:1.8"><li><strong>P1 · Hierarchy before spectacle.</strong> The headline, promise and one primary action are real HTML text before any effect.</li>
-<li><strong>P2 · Tokens first.</strong> Colour, type, spacing and motion are semantic custom properties; no one-off hex in components.</li>
-<li><strong>P3 · UI face + data face.</strong> A variable UI face carries prose; a monospaced face carries numbers, codes and records.</li>
-<li><strong>P5 · Spacing rhythm.</strong> Wrap, gutter and section rhythm are tokens, reused at desktop and mobile.</li>
-<li><strong>P6 · Motion encodes state.</strong> Reveal-on-view and hover are finite transitions; reduced-motion is respected.</li>
-<li><strong>P7 · Progressive enhancement.</strong> Semantic HTML works without JS; effects are opt-in via a .js class.</li>
-<li><strong>P9 · Visible reversibility.</strong> Every saved record can be deleted; the API confirms the exact action.</li>
-<li><strong>P10 · Structural accessibility.</strong> Skip link, landmarks, labels, native controls and visible focus are built in.</li>
-<li><strong>P11 · Localisation in the interface.</strong> Naira amounts and WAT timestamps are shown in the data surface, not a footnote.</li></ul>
+      <ul class="card reveal" style="margin-top:var(--space-6);line-height:1.8"><li><strong>P1 · Hierarchy before spectacle.</strong> The promise and primary action are real HTML text; the HUD frames them instead of carrying them.</li>
+<li><strong>P2 · Tokens first.</strong> Three-step canvas, cyan signal, rim line, clipped corners and rhythm are semantic tokens, never one-off values.</li>
+<li><strong>P3 · UI + HUD + mono faces.</strong> A variable UI face carries prose, an angular face carries labels, and a monospace face carries every number and record.</li>
+<li><strong>P4 · Colour by task density.</strong> Data and tool surfaces use the dark instrument canvas; commerce and community use the light canvas with the same HUD grammar.</li>
+<li><strong>P5 · Spacing rhythm.</strong> A 1328px wrap, 24px gutters and 72–96px sections are tokens, reused at desktop and mobile.</li>
+<li><strong>P6 · Motion encodes state.</strong> A scroll-linked HUD rail, reveal-in, state-saved and low-gpu gating replace decorative loops; reduced-motion is respected.</li>
+<li><strong>P7 · Progressive enhancement.</strong> A blocking classic script sets data-fxq before paint; semantic HTML and the static fallback work without JS.</li>
+<li><strong>P8 · Image discipline.</strong> No decorative images are introduced; original AVIF/WebP assets stay in the preserved tool rather than being duplicated.</li>
+<li><strong>P9 · Visible reversibility.</strong> Every saved record is shown by ID, amount and date before the exact row can be deleted.</li>
+<li><strong>P10 · Structural accessibility.</strong> Skip link, landmarks, labels, native controls, aria-live and visible focus are built in.</li>
+<li><strong>P11 · Localisation in the interface.</strong> ₦ amounts and WAT framing sit in the primary data surface, not in a footnote.</li></ul>
     </section>
   </main>
 

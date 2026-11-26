@@ -3,22 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#021224">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <title>TechPanta rebuilds — Daniel</title>
 <style>
- body{font:16px/1.6 system-ui;max-width:900px;margin:3rem auto;padding:0 1rem;color:#17231f;background:#f7f5ef}
- h1{font-size:2.4rem;margin-bottom:.2rem} li{margin:.55rem 0} a{color:#17694a}
- .note{border-left:3px solid #17694a;padding:.6rem 1rem;background:#fff}
+ :root{--bg:#021224;--c1:#031e36;--hud:#38e1ff;--ink:#eafcff;--dim:#9fb8c9;--rim:rgba(56,225,255,.3)}
+ *{box-sizing:border-box} body{margin:0;color:var(--ink);background:linear-gradient(to right,var(--rim) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(to bottom,var(--rim) 1px,transparent 1px) 0 0/64px 64px,var(--bg);font:16px/1.6 "Saira","Segoe UI",system-ui;max-width:none;margin:0;padding:3rem 1.5rem}
+ main{max-width:1100px;margin:auto} h1{font:700 2.8rem/1.05 "Chakra Petch","Segoe UI",sans-serif;letter-spacing:-.03em;margin:.2rem 0} h1 b{color:var(--hud)}
+ .eyebrow{font-family:"JetBrains Mono",Consolas,monospace;color:var(--hud);letter-spacing:.16em;font-size:.78rem}
+ li{margin:.55rem 0;background:var(--c1);border:1px solid var(--rim);padding:.5rem .8rem;list-style:none;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+ a{color:var(--hud);text-decoration:none} a strong{color:var(--ink)}
+ .note{border-left:3px solid var(--hud);padding:.6rem 1rem;background:var(--c1);color:var(--dim)}
+ ul{padding:0;display:grid;gap:.5rem}
 </style>
 </head>
 <body>
-<h1>TechPanta-informed rebuilds</h1>
-<p>27 of 28 portfolio projects, redesigned with the shared token system and given a fullstack
-FastAPI + SQLite desk. CurrenSee is excluded.</p>
+<main>
+<p class="eyebrow">SYS/REBUILDS · 28 PROJECTS · WAT</p>
+<h1>TechPanta-informed <b>rebuilds</b></h1>
+<p>All 28 portfolio projects, redesigned with the shared token system and given a fullstack
+FastAPI + SQLite desk. CurrenSee is included.</p>
 <p class="note">GitHub Pages serves these front doors statically. The JSON desk needs the Python
 app running locally or on a Python host (see README.md).</p>
 <ul>
 <li><a href="sites/city-of-gold-estates/"><strong>City of Gold Estates</strong></a> — Real estate · paid client</li>
 <li><a href="sites/rentjury/"><strong>RentJury</strong></a> — Proptech</li>
+<li><a href="sites/currensee/"><strong>CurrenSee</strong></a> — Fintech</li>
 <li><a href="sites/abosodion-farm/"><strong>ABOSODION Farm</strong></a> — Agriculture · commerce</li>
 <li><a href="sites/farmcoop/"><strong>FarmCoop</strong></a> — Agritech · marketplace</li>
 <li><a href="sites/thatguys-fitness/"><strong>ThatGuys Fitness</strong></a> — Health & fitness</li>
@@ -45,5 +57,6 @@ app running locally or on a Python host (see README.md).</p>
 <li><a href="sites/riderpool/"><strong>RiderPool</strong></a> — Transport · fare sharing</li>
 <li><a href="sites/recircle/"><strong>ReCircle</strong></a> — Circular economy · waste income</li>
 </ul>
+</main>
 </body>
 </html>

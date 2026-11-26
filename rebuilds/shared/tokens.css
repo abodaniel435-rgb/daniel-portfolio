@@ -1,37 +1,47 @@
 /* TechPanta-derived design tokens.
-   Evidence: design_intelligence/11_techpanta_patterns.md (P1–P12).
-   Tokens are semantic: components never hard-code a hex or a one-off gap. */
+   Evidence: design_intelligence/research/techpanta_synthesis.md §5 and
+   design_intelligence/11_techpanta_patterns.md (P1–P12).
+
+   This is not a generic "nice" theme. It reproduces the observed TechPanta grammar:
+   three-step dark canvas, cyan as the interactive signal, angular HUD face, mono data face,
+   rim borders, clipped corners and a persistent progress/HUD rail. */
 
 :root {
   color-scheme: dark;
 
-  /* P3 — variable UI face + monospaced data face */
+  /* P3 — variable UI face + angular HUD face + mono data face */
   --font-ui: "Saira", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-display: "Chakra Petch", "Segoe UI", sans-serif;
+  --font-hud: "Chakra Petch", "Space Grotesk", "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", monospace;
 
-  /* P4 — dark by default for instrument/data surfaces */
-  --bg: #0b120f;
-  --surface: #121d17;
-  --surface-2: #17251d;
-  --ink: #f2f6ef;
-  --ink-2: #a8b8ad;
-  --line: #2a3a30;
-  --accent: var(--site-accent, #c9f45b);
-  --accent-ink: #0b120f;
+  /* P4/P5 — TechPanta canvas 0/1/2, cyan signal, rim line, three text steps */
+  --canvas-0: #021224;
+  --canvas-1: #031e36;
+  --canvas-2: #0a1f45;
+  --bg: var(--canvas-0);
+  --surface: var(--canvas-1);
+  --surface-2: var(--canvas-2);
+  --ink: #eafcff;
+  --ink-2: #9fb8c9;
+  --ink-3: #6c8a9e;
+  --line: rgba(56, 225, 255, 0.22);
+  --rim: rgba(56, 225, 255, 0.32);
+  --hud: #38e1ff;
+  --hud-soft: rgba(56, 225, 255, 0.12);
+  --accent: var(--site-accent, #38e1ff);
+  --accent-ink: #021224;
   --ok: #5fbd9a;
   --warn: #f0b429;
   --danger: #e8564b;
 
-  /* P1 — type scale is a ladder, not a bag of sizes */
-  --step--1: clamp(0.82rem, 0.78rem + 0.2vw, 0.92rem);
-  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
-  --step-1: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
-  --step-2: clamp(1.7rem, 1.4rem + 1.2vw, 2.4rem);
-  --step-3: clamp(2.2rem, 1.7rem + 2.2vw, 3.6rem);
-  --step-4: clamp(2.8rem, 2rem + 3.4vw, 5rem);
+  /* P1 type ladder and P5 rhythm */
+  --step--1: clamp(0.78rem, 0.74rem + 0.2vw, 0.9rem);
+  --step-0: clamp(0.98rem, 0.93rem + 0.25vw, 1.1rem);
+  --step-1: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem);
+  --step-2: clamp(1.6rem, 1.3rem + 1.2vw, 2.3rem);
+  --step-3: clamp(2.1rem, 1.6rem + 2.2vw, 3.4rem);
+  --step-4: clamp(2.6rem, 1.9rem + 3.4vw, 4.6rem);
 
-  /* P5 — spacing rhythm */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -45,31 +55,43 @@
   --section: clamp(72px, 8vw, 96px);
 
   --radius-sm: 8px;
-  --radius: 14px;
-  --radius-lg: 24px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  /* TechPanta clips HUD corners rather than rounding everything. */
+  --clip-hud: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
 
-  /* P6 — motion names a state; these are transition tokens */
-  --motion: 180ms;
+  --motion: 160ms;
   --motion-slow: 420ms;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-/* P4 — lighter, calmer surface for commerce and community sites */
+/* P4 — commerce/community stay light, but keep the same HUD grammar. */
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #f7f5ef;
-  --surface: #ffffff;
-  --surface-2: #efede5;
-  --ink: #17231f;
-  --ink-2: #4d5b52;
-  --line: #d8d8ce;
-  --accent-ink: #17231f;
+  --canvas-0: #f3f4f1;
+  --canvas-1: #ffffff;
+  --canvas-2: #e8ecea;
+  --bg: var(--canvas-0);
+  --surface: var(--canvas-1);
+  --surface-2: var(--canvas-2);
+  --ink: #0b1b26;
+  --ink-2: #3d5566;
+  --ink-3: #667e8e;
+  --line: rgba(33, 54, 217, 0.2);
+  --rim: rgba(33, 54, 217, 0.28);
+  --hud: #2136d9;
+  --hud-soft: rgba(33, 54, 217, 0.08);
+  --accent-ink: #ffffff;
 }
 
-/* P7 — progressive enhancement: effects only when JS is present */
+/* P7 — effects are opt-in and degrade by device capability. */
 html:not(.js) .reveal { opacity: 1; transform: none; }
+html[data-fxq="lite"] .grid-field,
+html.lowgpu .grid-field { opacity: 0.18; }
+html[data-fxq="lite"] .hud-progress,
+html.lowgpu .hud-progress { display: none; }
 
-/* P6/P7 — reduced motion is a first-class state */
+/* P6/P7 — reduced motion is a first-class state. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

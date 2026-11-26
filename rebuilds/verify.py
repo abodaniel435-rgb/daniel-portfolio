@@ -40,7 +40,7 @@ def api(path: str, payload: dict | None = None, method: str | None = None) -> tu
 
 def main() -> None:
     projects = json.loads((ROOT / "projects.json").read_text(encoding="utf-8"))
-    slugs = [p["slug"] for p in projects if p["slug"] != "currensee"]
+    slugs = [p["slug"] for p in projects]
 
     proc = subprocess.Popen(
         [sys.executable, str(ROOT / "portal.py")],

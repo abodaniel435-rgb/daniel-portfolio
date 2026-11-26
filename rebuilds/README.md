@@ -1,32 +1,31 @@
 # Daniel portfolio ? TechPanta-informed fullstack rebuild
 
-This workspace rebuilds **27 of the 28 projects** on
-<https://abodaniel435-rgb.github.io/daniel-portfolio/>. **CurrenSee was excluded**, as requested.
+This workspace rebuilds **all 28 projects** on
+<https://abodaniel435-rgb.github.io/daniel-portfolio/>. CurrenSee was restored at your request.
 
 The original cloned repository is untouched in `upstream/` for comparison and as a source of truth.
 
 ## What changed
 
-1. **Design, not decoration.** Every rebuilt front door uses the shared token system in
-   `shared/tokens.css` and `shared/base.css`, derived from `design_intelligence/11_techpanta_patterns.md`:
-   semantic colour/type/space/motion tokens, a variable UI face plus a monospaced data face,
-   hierarchy before effects, state-named motion, reduced-motion support, progressive enhancement,
-   visible focus, skip links, landmarks and native form controls.
-2. **Real fullstack behaviour.** Each site now has a FastAPI JSON API and a SQLite database
-   (`sites/<slug>/data/records.db`). Records are created, listed and deleted through the UI;
-   nothing is faked or kept only in browser storage.
+1. **TechPanta grammar, not a generic theme.** Every front door uses the shared token system in
+   `shared/tokens.css` and `shared/base.css`, derived from `design_intelligence/research/techpanta_synthesis.md`:
+   a three-step dark canvas (`#021224 / #031e36 / #0a1f45`) or light commerce canvas, a cyan signal
+   colour, rim borders, clipped HUD corners, an angular display face, a monospace data face, a
+   scroll-linked progress rail, state-named motion and a pre-paint `data-fxq` capability gate.
+2. **Real fullstack behaviour.** Each site has a FastAPI JSON API and SQLite database
+   (`sites/<slug>/data/records.db`). Records are created, listed and deleted through the UI.
 3. **No functionality lost.** Where an original browser tool existed, it is copied unchanged to
-   `sites/<slug>/original/` and linked as **Classic tool** in the header. The rebuilt page is the
-   new front door, not a replacement that deletes the old tool.
+   `sites/<slug>/original/` and linked as **Classic tool** in the header.
 4. **Honest localisation and safety.** Amounts are shown in naira, timestamps in ISO form, and the
-   exact record is identified before deletion. The API validates all input.
+   exact record is identified before deletion.
 
-## Site inventory (27 sites)
+## Site inventory (28 sites)
 
 | Slug | Site | Theme | Original tool preserved |
 |---|---|---|---|
 | `city-of-gold-estates` | City of Gold Estates | light | no |
 | `rentjury` | RentJury | dark | yes |
+| `currensee` | CurrenSee | dark | no |
 | `abosodion-farm` | ABOSODION Farm | light | yes |
 | `farmcoop` | FarmCoop | light | no |
 | `thatguys-fitness` | ThatGuys Fitness | light | yes |
@@ -60,30 +59,17 @@ cd "C:\Users\HI\Documents\Default Project"
 python portfolio_rebuild/portal.py
 ```
 
-Open <http://127.0.0.1:8900/> to see the index of all rebuilds. Each site is also standalone:
+Open <http://127.0.0.1:8900/>. Each site is also standalone with `python app.py`.
 
-```powershell
-cd portfolio_rebuild/sites/rentjury
-python app.py
-```
+## Verification
 
-Then open <http://127.0.0.1:8800/>.
-
-## Verification performed
-
-- `python portfolio_rebuild/verify.py` ? 27/27 pages and APIs returned healthy responses;
-  create ? read ? delete persistence passed for every site; 4 representative sites passed
-  browser-level create/delete at desktop and mobile widths with zero JavaScript errors.
-- All 16 preserved original tools returned HTTP 200 under `/<slug>/original/`.
-- Screenshots written to `data/screenshots/rebuilds/`.
+- `python portfolio_rebuild/verify.py` ? 28/28 pages and APIs healthy; create ? read ? delete
+  persistence passed for every site; browser-level create/delete passed with zero JS errors.
+- All preserved original tools returned HTTP 200.
+- `python -m pytest -q` ? 17 passed.
 
 ## Limits
 
-- These are **local rebuilds**. I did not push to your GitHub repository or cloud hosts, so live
-  URLs still serve the original versions until you deploy these files.
-- The new backend is a shared, domain-neutral record desk. It proves each site is genuinely
-  fullstack; it is **not** a rewrite of each original calculator's business logic. The original
-  tool remains available under `/original/`.
-- External hosted apps (Hotel Miramar, Campus Coin) and the paid City of Gold site were not
-  modified on their live hosts. Their rebuilt front doors here are local only.
-- CurrenSee was not read, copied or rebuilt.
+- The JSON/SQLite desk needs Python hosting; GitHub Pages serves only the redesigned static front doors.
+- The new backend is a shared, domain-neutral record desk, not a rewrite of each original calculator.
+- CurrenSee is included; external hosted apps were not modified on their live hosts.

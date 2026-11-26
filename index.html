@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Daniel is a full-stack developer building useful digital products for real estate, finance, commerce and community across Lagos, Nigeria.">
-  <meta name="theme-color" content="#17231f">
+  <meta name="theme-color" content="#021224">
   <meta property="og:title" content="Daniel — Full-stack developer">
   <meta property="og:description" content="Useful digital products, designed and built for the real world.">
   <meta property="og:type" content="website">
@@ -15,17 +15,35 @@
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/projects/tech-circuit.jpg" as="image" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    /* TechPanta-style pre-paint capability gate (P7). */
+    (function () {
+      var d = document.documentElement;
+      var low = (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
+        (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
+        (navigator.connection && navigator.connection.saveData);
+      d.dataset.fxq = low ? "lite" : "full";
+      if (low) d.classList.add("lowgpu");
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="styles-tech.css?v=1">
   <script src="projects.js?v=15" defer></script>
   <script src="script.js?v=15" defer></script>
   <script src="ui.js?v=15" defer></script>
+  <script src="tech.js?v=1" defer></script>
 </head>
 <body>
+  <div class="hud-progress" aria-hidden="true"><span></span></div>
   <div class="bg-plate" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="nav-shell">
       <a class="wordmark" href="#top" aria-label="Daniel, home"><span class="wordmark-mark">D</span><span>DANIEL<span class="wordmark-dot">.</span></span></a>
+      <span class="hud-code" aria-hidden="true">SYS/LAGOS · WAT</span>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
         <span class="sr-only">Open navigation</span>

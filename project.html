@@ -4,24 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A case study from Daniel's portfolio: the problem, the approach, the stack and what shipped.">
-  <meta name="theme-color" content="#17231f">
+  <meta name="theme-color" content="#021224">
   <title>Case study — Daniel</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2317231f'/><path d='M11 8h5.5a8 8 0 0 1 0 16H11V8z' fill='none' stroke='%23c9f45b' stroke-width='2.6' stroke-linejoin='round'/></svg>">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var low = (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
+        (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
+        (navigator.connection && navigator.connection.saveData);
+      d.dataset.fxq = low ? "lite" : "full";
+      if (low) d.classList.add("lowgpu");
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="styles-tech.css?v=1">
   <script src="projects.js?v=15" defer></script>
   <script src="project.js?v=15" defer></script>
   <script src="ui.js?v=15" defer></script>
+  <script src="tech.js?v=1" defer></script>
 </head>
 <body class="case-page">
+  <div class="hud-progress" aria-hidden="true"><span></span></div>
   <div class="bg-plate" aria-hidden="true"></div>
   <a class="skip-link" href="#case-main">Skip to content</a>
   <header class="site-header case-header">
     <div class="nav-shell">
       <a class="wordmark" href="index.html" aria-label="Daniel, home"><span class="wordmark-mark">D</span><span>DANIEL<span class="wordmark-dot">.</span></span></a>
+      <span class="hud-code" aria-hidden="true">SYS/LAGOS · WAT</span>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="index.html#work">All work</a>
+        <a href="rebuilds/">Rebuilds</a>
         <a href="#about">About</a>
         <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
       </nav>
