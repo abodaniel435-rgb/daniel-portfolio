@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#04060b"/>
+      <stop offset="0.55" stop-color="#071426"/>
+      <stop offset="1" stop-color="#0b0a1c"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.6" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#67e8f9" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <circle cx="980" cy="130" r="220" fill="#22d3ee" fill-opacity="0.12" filter="url(#glow)"/>
+  <circle cx="180" cy="560" r="240" fill="#8b5cf6" fill-opacity="0.12" filter="url(#glow)"/>
+  <g fill="none" stroke="#67e8f9" stroke-opacity="0.2" stroke-width="1.4">
+    <path d="M0 420 H180 L250 350 H420 L500 430 H620"/>
+    <path d="M1200 250 H1020 L950 320 H820"/>
+    <circle cx="980" cy="130" r="250" stroke="#67e8f9" stroke-opacity="0.1"/>
+    <circle cx="980" cy="130" r="330" stroke="#8b5cf6" stroke-opacity="0.08"/>
+  </g>
+  <g font-family="'Space Grotesk', 'Segoe UI', sans-serif">
+    <text x="80" y="210" fill="#94a3b8" font-size="18" letter-spacing="6" font-family="'JetBrains Mono', monospace">DANIEL ABO</text>
+    <text x="80" y="292" fill="#f8fafc" font-size="58" font-weight="700">Full-Stack Developer</text>
+    <text x="80" y="365" fill="url(#accent)" font-size="58" font-weight="700">AI &amp; Machine Learning</text>
+    <text x="80" y="430" fill="#cbd5e1" font-size="22">React · PHP · Python · Flask · Django REST · Production delivery end to end</text>
+    <text x="80" y="500" fill="#67e8f9" font-size="18" font-family="'JetBrains Mono', monospace">LAGOS, NIGERIA · AVAILABLE FOR WORK</text>
+  </g>
+  <rect x="80" y="540" width="1040" height="1" fill="#67e8f9" fill-opacity="0.2"/>
+  <text x="80" y="582" fill="#64748b" font-size="16" font-family="'JetBrains Mono', monospace">abodaniel435@gmail.com · github.com/abodaniel435-rgb</text>
+</svg>
