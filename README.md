@@ -4,15 +4,15 @@ A premium, multi-page portfolio for **Daniel Abo**, full-stack developer and AI/
 
 The site showcases **five platforms**, and every one of them is live:
 
-| Project | Live site |
-| --- | --- |
-| ThatGuys Automobile | https://abodaniel435-rgb.github.io/thatguys-automobile/ |
-| Valenor Hotel & Residence | https://abodaniel435-rgb.github.io/valenor-hotel/ |
-| Acre & Atlas | https://abodaniel435-rgb.github.io/acre-atlas/ |
-| KINETIQ | https://abodaniel435-rgb.github.io/kinetiq/home/ |
-| Campus Coin | https://campus-coin-production.up.railway.app/ |
+| Project | Live site | GitHub repo |
+| --- | --- | --- |
+| ThatGuys Automobile | https://abodaniel435-rgb.github.io/thatguys-automobile/ | https://github.com/abodaniel435-rgb/thatguys-automobile |
+| Valenor Hotel & Residence | https://abodaniel435-rgb.github.io/valenor-hotel/ | https://github.com/abodaniel435-rgb/valenor-hotel |
+| Acre & Atlas | https://abodaniel435-rgb.github.io/acre-atlas/ | https://github.com/abodaniel435-rgb/acre-atlas |
+| KINETIQ | https://abodaniel435-rgb.github.io/kinetiq/home/ | https://github.com/abodaniel435-rgb/kinetiq |
+| Campus Coin | https://campus-coin-production.up.railway.app/ | Not published yet |
 
-Clicking a project card opens the running site in a new tab. The card's **Case study** link opens the story inside the portfolio.
+Every project card carries a green **LIVE** status badge (set only after the live URL was checked), a visible **LIVE DEMO** button that opens the running site in a new tab, a **GitHub** button where a public repository exists (all four catalogue platforms), and an internal **Case study** link. Clicking the card body also opens the live site in a new tab. Each case study adds a deployment card (frontend, backend, database) and the current hosting caveats, including the Railway Trial credit limit. The GitHub repositories hold the published frontend builds.
 
 ---
 
@@ -22,7 +22,7 @@ Clicking a project card opens the running site in a new tab. The card's **Case s
 | --- | --- | --- |
 | Home | `#/` | Animated hero, the five live platforms, capabilities, process |
 | Projects | `#/projects` | The five platforms, each linked to its live site |
-| Project detail | `#/projects/:slug` | Story, stack, features, live link, previous/next navigation |
+| Project detail | `#/projects/:slug` | Story, stack, deployment details, LIVE DEMO button, GitHub repo link where available, previous/next navigation |
 | About | `#/about` | Profile, skill groups, experience, timeline, working principles |
 | Contact | `#/contact` | Working form plus direct email/phone/GitHub details |
 | Not found | any unknown route | Helpful recovery links |
