@@ -7,12 +7,12 @@ The site showcases **five platforms**, and every one of them is live:
 | Project | Live site | GitHub repo |
 | --- | --- | --- |
 | ThatGuys Automobile | https://abodaniel435-rgb.github.io/thatguys-automobile/ | https://github.com/abodaniel435-rgb/thatguys-automobile |
-| Valenor Hotel & Residence | https://abodaniel435-rgb.github.io/valenor-hotel/ | https://github.com/abodaniel435-rgb/valenor-hotel |
+| Hotel Miramar SG | https://hotel-miramar-production.up.railway.app/ | Not published yet |
 | Acre & Atlas | https://abodaniel435-rgb.github.io/acre-atlas/ | https://github.com/abodaniel435-rgb/acre-atlas |
 | KINETIQ | https://abodaniel435-rgb.github.io/kinetiq/home/ | https://github.com/abodaniel435-rgb/kinetiq |
 | Campus Coin | https://campus-coin-production.up.railway.app/ | Not published yet |
 
-Every project card carries a green **LIVE** status badge (set only after the live URL was checked), a visible **LIVE DEMO** button that opens the running site in a new tab, a **GitHub** button where a public repository exists (all four catalogue platforms), and an internal **Case study** link. Clicking the card body also opens the live site in a new tab. Each case study adds a deployment card (frontend, backend, database) and the current hosting caveats, including the Railway Trial credit limit. The GitHub repositories hold the published frontend builds.
+Every project card carries a green **LIVE** status badge (set only after the live URL was checked), a visible **LIVE DEMO** button that opens the running site in a new tab, a **GitHub** button where a public repository exists (the three catalogue platforms), and an internal **Case study** link. Clicking the card body also opens the live site in a new tab. Each case study adds a deployment card (frontend, backend, database) and the current hosting caveats, including the Railway Trial credit limit. The GitHub repositories hold the published frontend builds.
 
 ---
 
@@ -124,16 +124,25 @@ The existing `daniel-portfolio` GitHub Pages repository is served in legacy mode
 
 ## How the five live sites are hosted
 
-The four catalogue platforms are built from their own project folders in this workspace and published as separate GitHub Pages repositories:
+The three catalogue platforms are built from their own project folders in this workspace and published as separate GitHub Pages repositories:
 
 | Platform | Source folder | Published repository |
 | --- | --- | --- |
 | ThatGuys Automobile | `automobile-platform/` | `abodaniel435-rgb/thatguys-automobile` |
-| Valenor Hotel | `hotel-platform/` | `abodaniel435-rgb/valenor-hotel` |
 | Acre & Atlas | `acre-atlas-platform/` | `abodaniel435-rgb/acre-atlas` |
 | KINETIQ | `KINETIQ-Platform/` | `abodaniel435-rgb/kinetiq` |
 
-Each build uses a repository-specific base path (`--base=/<repo>/`), and each published folder contains `index.html`, `404.html` (copy of `index.html`, so deep links resolve) and `.nojekyll`. All four front ends include mobile hamburger navigation and were re-verified at 320px–1440px after the responsive pass.
+Each build uses a repository-specific base path (`--base=/<repo>/`), and each published folder contains `index.html`, `404.html` (copy of `index.html`, so deep links resolve) and `.nojekyll`. All three front ends include mobile hamburger navigation and were re-verified at 320px-1440px after the responsive pass.
+
+### Hotel Miramar SG - Flask + SQLite on Railway
+
+Hotel Miramar SG lives in `hotel-miramar-live/` and runs as its own service (`hotel-miramar`) in the `daniel-portfolio-apis` Railway project, at <https://hotel-miramar-production.up.railway.app/>.
+
+- **One Docker image:** a single gunicorn worker with eight threads runs the server-rendered Flask app (`wsgi:app`) on Railway's `PORT`, serving the public site, guest accounts and the staff dashboard from the same origin.
+- **Persistent data:** SQLite lives at `/data/hotel_miramar.db` and staff room uploads at `/data/uploads` on the `hotel-miramar-volume` Railway volume, so accounts, bookings and uploaded photos survive restarts and redeploys. The app seeds five sample rooms, approved testimonials and a private admin account on first boot.
+- **Configuration:** `FLASK_ENV=production`, `SECRET_KEY`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `DATABASE_URL=sqlite:////data/hotel_miramar.db`, `UPLOAD_FOLDER=/data/uploads`, `SEED_DEMO_DATA=true`, `MAIL_SUPPRESS_SEND=true` and `PUBLIC_BASE_URL` are set on the `hotel-miramar` service. Admin credentials are not published in this README.
+- **Health check:** `railway.toml` points Railway at `/`.
+- **Known limits:** the public demo has no payment gateway and email delivery is suppressed (`MAIL_SUPPRESS_SEND=true`), so booking notifications and password-reset links are not sent. The Railway workspace is on a Trial plan with limited credit.
 
 ### Campus Coin — full-stack on Railway
 
@@ -147,16 +156,15 @@ Campus Coin lives in `campus-coin-platform/` and runs as its own service in the 
 
 ### Live APIs behind the published sites
 
-The published frontends are wired to the four real Node/SQLite backends, which run in one always-on container on Railway (`live-hosting/cloud/`) behind a shared path-prefix gateway. Campus Coin runs as a fifth service (`campus-coin`) in the same Railway project with its own volume. Each Pages repository carries a small runtime `api-base.json` next to its `index.html`:
+The published Pages frontends are wired to the three real Node/SQLite backends, which run in one always-on container on Railway (`live-hosting/cloud/`) behind a shared path-prefix gateway. Hotel Miramar SG and Campus Coin each run as their own Flask/Django service in the same Railway project with their own volumes. Each Pages repository carries a small runtime `api-base.json` next to its `index.html`:
 
 | Project | Gateway prefix | API address in `api-base.json` |
 | --- | --- | --- |
 | ThatGuys Automobile | `/auto` | `https://portfolio-apis-production.up.railway.app/auto` |
-| Valenor Hotel | `/hotel/api` | `https://portfolio-apis-production.up.railway.app/hotel/api` |
 | Acre & Atlas | `/acre` | `https://portfolio-apis-production.up.railway.app/acre` |
 | KINETIQ | `/kinetiq` | `https://portfolio-apis-production.up.railway.app/kinetiq` |
 
-Each app fetches `api-base.json` before React renders, so a changed API domain only needs that small JSON file committed to the Pages repository - not a frontend rebuild. The container listens on Railway's `PORT`, routes `/hotel/api`, `/kinetiq`, `/auto` and `/acre` to the matching backend, and stores all four SQLite databases on a persistent volume mounted at `/data`.
+Each app fetches `api-base.json` before React renders, so a changed API domain only needs that small JSON file committed to the Pages repository - not a frontend rebuild. The container listens on Railway's `PORT`, routes `/kinetiq`, `/auto` and `/acre` to the matching backend, and stores their SQLite databases on a persistent volume mounted at `/data`.
 
 - **No PC required:** the published sites run the same flows as a local VS Code run - browsing, accounts, bookings and enquiries, admin dashboards and the KINETIQ coach all use the Railway APIs and their databases. Visitors on mobile data or any network are served directly.
 - **If Railway is unreachable:** bundled catalogue data still renders the read-only pages, and every write action fails with a clear message instead of pretending to succeed.
@@ -165,10 +173,6 @@ Each app fetches `api-base.json` before React renders, so a changed API domain o
 ### Rebuilding a platform for its own sub-path
 
 ```powershell
-# Valenor Hotel
-cd hotel-platform/frontend
-npm run build -- --base=/valenor-hotel/
-
 # KINETIQ
 cd KINETIQ-Platform/frontend
 npm run build -- --base=/kinetiq/
@@ -186,7 +190,7 @@ $env:VITE_SITE_URL = 'https://abodaniel435-rgb.github.io/acre-atlas'
 npm run build
 ```
 
-After each build, copy `dist/index.html` to `dist/404.html` and add an empty `.nojekyll`; then publish `dist/` to the matching repository under `live-hosting/repos/`. Do not regex-rewrite the hotel bundle's `/assets/` paths: image URLs are normalised at runtime from `import.meta.env.BASE_URL`, and `live-hosting/serve-live.ps1` supplies `api-base.json`.
+After each build, copy `dist/index.html` to `dist/404.html` and add an empty `.nojekyll`; then publish `dist/` to the matching repository under `live-hosting/repos/`. Hotel Miramar SG is not a static build: deploy it from `hotel-miramar-live/` with `railway up --service hotel-miramar`, and `railway.toml` plus the Dockerfile handle the rest.
 
 ---
 
