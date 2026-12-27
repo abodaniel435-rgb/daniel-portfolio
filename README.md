@@ -2,7 +2,7 @@
 
 A premium, multi-page portfolio for **Daniel Abo**, full-stack developer and AI/ML specialist in Lagos, Nigeria.
 
-The site showcases **five platforms**, and every one of them is live:
+The site showcases **six projects**, and every one of them is live:
 
 | Project | Live site | GitHub repo |
 | --- | --- | --- |
@@ -11,8 +11,9 @@ The site showcases **five platforms**, and every one of them is live:
 | Acre & Atlas | https://abodaniel435-rgb.github.io/acre-atlas/ | https://github.com/abodaniel435-rgb/acre-atlas |
 | KINETIQ | https://abodaniel435-rgb.github.io/kinetiq/home/ | https://github.com/abodaniel435-rgb/kinetiq |
 | Campus Coin | https://campus-coin-production.up.railway.app/ | Not published yet |
+| CurrenSee | https://danielwebservices.com/curensee/ | Not published yet |
 
-Every project card carries a green **LIVE** status badge (set only after the live URL was checked), a visible **LIVE DEMO** button that opens the running site in a new tab, a **GitHub** button where a public repository exists (the three catalogue platforms), and an internal **Case study** link. Clicking the card body also opens the live site in a new tab. Each case study adds a deployment card (frontend, backend, database) and the current hosting caveats, including the Railway Trial credit limit. The GitHub repositories hold the published frontend builds.
+Every project card carries a green **LIVE** status badge (set only after the live URL was checked), a visible **LIVE DEMO** button that opens the running site in a new tab, a **GitHub** button where a public repository exists (the three catalogue platforms), and an internal **Case study** link. Clicking the card body also opens the live site in a new tab. Each case study adds a deployment card (frontend, backend, database) and the current hosting caveats, including the Railway Trial credit limit and the limits of the CurrenSee product preview. The GitHub repositories hold the published frontend builds.
 
 ---
 
@@ -20,8 +21,8 @@ Every project card carries a green **LIVE** status badge (set only after the liv
 
 | Page | Route | Purpose |
 | --- | --- | --- |
-| Home | `#/` | Animated hero, the five live platforms, capabilities, process |
-| Projects | `#/projects` | The five platforms, each linked to its live site |
+| Home | `#/` | Animated hero, the six live projects, capabilities, process |
+| Projects | `#/projects` | The six projects, each linked to its live site |
 | Project detail | `#/projects/:slug` | Story, stack, deployment details, LIVE DEMO button, GitHub repo link where available, previous/next navigation |
 | About | `#/about` | Profile, skill groups, experience, timeline, working principles |
 | Contact | `#/contact` | Working form plus direct email/phone/GitHub details |
@@ -122,7 +123,7 @@ The existing `daniel-portfolio` GitHub Pages repository is served in legacy mode
 
 ---
 
-## How the five live sites are hosted
+## How the six live sites are hosted
 
 The three catalogue platforms are built from their own project folders in this workspace and published as separate GitHub Pages repositories:
 
@@ -153,6 +154,16 @@ Campus Coin lives in `campus-coin-platform/` and runs as its own service in the 
 - **Configuration:** `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=false`, `DJANGO_ALLOWED_HOSTS`, `USE_SQLITE=true`, `SQLITE_PATH=/data/db.sqlite3`, `FRONTEND_URL` and `CSRF_TRUSTED_ORIGINS` are set on the `campus-coin` service.
 - **Health check:** `GET /health` returns `{"status":"ok"}`; `railway.toml` points Railway at it.
 - **Rollback and redeploy:** styling backup and restore steps are in `campus-coin-platform/RESTORE.md`.
+
+### CurrenSee — product preview on danielwebservices.com
+
+CurrenSee lives at <https://danielwebservices.com/curensee/> on shared hosting. The front end is static HTML, CSS and JavaScript (Bootstrap and Chart.js from CDNs) and the working copy of those 24 front-end files is archived at `new_portfolio/originals/currensee/`; the PHP API it calls under `/curensee/api/` is served from the same host and is not part of this portfolio repository. There is no public GitHub repository for it.
+
+- **What is live:** the public login and marketing pages, the conversion dashboard, a searchable 36-currency converter (35 fiat plus Bitcoin), Money Lens, Move Me, alerts, history, news, pricing, help and legal pages. A health check at `/curensee/api/health.php` returned `{"ok":true}` while the entry was added.
+- **Backend wiring:** the front end calls PHP endpoints under `/curensee/api/` for registration, login, sessions, password reset, history, alerts, support messages and Paystack checkout. A fake-credential login attempt returned `401 Invalid email or password.` during review; no public account or payment was made, so persistence beyond the browser and the Paystack flow were not confirmed end to end.
+- **Fallback mode:** if `api/health.php` does not answer, the front end falls back to browser `localStorage` and `sessionStorage`. The privacy and FAQ pages still describe that browser-only prototype.
+- **Known limits:** rates and news depend on third-party providers (ExchangeRate-API, CoinGecko / CryptoCompare / Coinbase for Bitcoin, and a Google News RSS feed through rss2json), so they can fail. The 30-day trend chart is labelled simulated, the daily change percentages on the news market tiles are generated in the browser, and Money Lens / Move Me use indicative cost tables. Alerts are checked while the page is open (every 60 seconds and on focus) with no background or email push; the free plan allows two active alerts and five history entries.
+- **Test data:** no seeded public account exists. The card and case-study screenshot (`public/projects/curensee.jpg`) is the public login page.
 
 ### Live APIs behind the published sites
 
@@ -200,7 +211,7 @@ After each build, copy `dist/index.html` to `dist/404.html` and add an empty `.n
 daniel-portfolio/
 ├─ .github/workflows/deploy.yml   # GitHub Pages CI
 ├─ public/
-│  ├─ projects/                   # 5 real project screenshots (1200×750)
+│  ├─ projects/                   # 6 real project screenshots (1200×750)
 │  ├─ images/                     # hero background, OG cover
 │  ├─ favicon.svg
 │  └─ .nojekyll
@@ -209,7 +220,7 @@ daniel-portfolio/
 │  ├─ components/                 # Header, Footer, Layout, cards, reveals, SEO
 │  ├─ data/
 │  │  ├─ profile.js               # CV-derived profile, skills, experience
-│  │  └─ projects.js              # the five-project registry
+│  │  └─ projects.js              # the six-project registry
 │  ├─ lib/assets.js               # image path helper
 │  ├─ pages/                      # Home, Projects, ProjectDetail, About, Contact, NotFound
 │  ├─ styles/global.css           # design system
