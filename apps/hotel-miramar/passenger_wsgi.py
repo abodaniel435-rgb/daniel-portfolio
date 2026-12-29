@@ -1,20 +1,29 @@
-"""cPanel / Passenger entry point for Hotel Miramar SG.
-cPanel Setup Python App expects `passenger_wsgi.py` with `application` callable.
-Place this file in the application root on cPanel (same folder as run.py / config.py).
+"""Legacy Render/cPanel entry point for Hotel Miramar SG.
+
+The canonical live deployment is the Railway service at
+https://hotel-miramar-production.up.railway.app/. This superseded copy (kept for
+old Render/cPanel bookmarks and blueprints) redirects every request there so
+visitors always reach the current sign-in landing page and hotel home page.
 """
 import os
-import sys
 
-BASE_DIR = os.path.dirname(__file__)
-if BASE_DIR not in sys.path:
-    sys.path.insert(0, BASE_DIR)
+CANONICAL_URL = 'https://hotel-miramar-production.up.railway.app'
 
-# Default to production on hosting. Override in cPanel env if needed.
-os.environ.setdefault('FLASK_ENV', 'production')
 
-from app import create_app  # noqa: E402
+def application(environ, start_response):
+    path = environ.get('PATH_INFO', '') or '/'
+    query = environ.get('QUERY_STRING', '')
+    target = CANONICAL_URL + path
+    if query:
+        target += '?' + query
+    start_response('302 Found', [
+        ('Location', target),
+        ('Cache-Control', 'no-store'),
+        ('Content-Type', 'text/plain; charset=utf-8'),
+    ])
+    return [b'Redirecting to ' + target.encode('utf-8')]
 
-application = create_app(os.environ.get('FLASK_ENV', 'production'))
 
 if __name__ == '__main__':
-    application.run()
+    print('Redirecting to ' + CANONICAL_URL)
+
