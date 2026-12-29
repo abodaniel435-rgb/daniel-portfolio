@@ -74,9 +74,9 @@ npm run preview
 
 ## Contact form
 
-The form posts JSON to **FormSubmit** (`https://formsubmit.co/ajax/abodaniel435@gmail.com`).
+The form posts JSON directly to **Static Forms** (`https://api.staticforms.dev/submit`) using the public form alias declared at the top of `src/pages/Contact.jsx`. A Static Forms access key is a public form identifier (not a secret credential), and the sending domain is the browser on GitHub Pages, so no backend is needed. The account/form is verified for `abodaniel435@gmail.com`; live submissions on 29 Dec 2026 arrived in that Gmail inbox from `Static Forms <no-reply@staticforms.dev>` with the visitor's address as `Reply-To`.
 
-**One-time activation is required.** The first time the form is submitted, FormSubmit emails `abodaniel435@gmail.com` an activation link. Open that email and click **Activate Form**. Until then, FormSubmit returns an activation message instead of a delivery confirmation.
+To change the receiving address, update the Static Forms form settings in the Static Forms dashboard and replace the alias near the top of `src/pages/Contact.jsx`.
 
 The UI is honest about this:
 
@@ -85,13 +85,12 @@ The UI is honest about this:
 - On any failure (offline, network error, non-JSON response, HTTP error), it shows an error and a prefilled `mailto:` fallback containing the visitor's text — it never claims the message was delivered.
 - If the relay accepts the request but does not confirm delivery, the form says so and keeps the text visible.
 
-To change the receiving address, edit `FORM_ENDPOINT` near the top of `src/pages/Contact.jsx`.
-
 ### Notes
 
 - The form includes a hidden honeypot field; submissions that fill it are ignored.
-- No data is stored by this site. FormSubmit relays the message to email.
-- FormSubmit's free relay is suitable for a portfolio. For guaranteed deliverability, swap in a service such as Formspree, Web3Forms or your own SMTP endpoint.
+- No data is stored by this site. Static Forms relays the message to email.
+- Static Forms free tier: 250 submissions per 30 days on one form. Rapid bursts or repeats can be accepted (`success: true`) without being delivered, so space out tests and confirm arrival in the inbox rather than relying on the API response alone.
+- FormSubmit (`formsubmit.co`) is not used here; it proved unreliable during live testing and is only kept as a fallback in the backend notification relay for the other projects.
 
 ---
 
@@ -141,9 +140,10 @@ Hotel Miramar SG lives in `hotel-miramar-live/` and runs as its own service (`ho
 
 - **One Docker image:** a single gunicorn worker with eight threads runs the server-rendered Flask app (`wsgi:app`) on Railway's `PORT`, serving the public site, guest accounts and the staff dashboard from the same origin.
 - **Persistent data:** SQLite lives at `/data/hotel_miramar.db` and staff room uploads at `/data/uploads` on the `hotel-miramar-volume` Railway volume, so accounts, bookings and uploaded photos survive restarts and redeploys. The app seeds five sample rooms, approved testimonials and a private admin account on first boot.
-- **Configuration:** `FLASK_ENV=production`, `SECRET_KEY`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `DATABASE_URL=sqlite:////data/hotel_miramar.db`, `UPLOAD_FOLDER=/data/uploads`, `SEED_DEMO_DATA=true`, `MAIL_SUPPRESS_SEND=true` and `PUBLIC_BASE_URL` are set on the `hotel-miramar` service. Admin credentials are not published in this README.
+- **Sign-in landing and sessions:** `/` is the sign-in entry point. Guests are redirected to `/auth/login`; signed-in users go to their dashboard. There is no Remember Me option and the session is non-persistent, so closing and reopening the browser requires signing in again.
+- **Configuration:** `FLASK_ENV=production`, `SECRET_KEY`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `DATABASE_URL=sqlite:////data/hotel_miramar.db`, `UPLOAD_FOLDER=/data/uploads`, `SEED_DEMO_DATA=true`, `MAIL_TRANSPORT=relay`, `STATICFORMS_API_KEY`, `FORMSUBMIT_EMAIL=abodaniel435@gmail.com`, `MAIL_SUPPRESS_SEND=false` and `PUBLIC_BASE_URL` are set on the `hotel-miramar` service. Admin credentials and keys are not published in this README.
 - **Health check:** `railway.toml` points Railway at `/`.
-- **Known limits:** the public demo has no payment gateway and email delivery is suppressed (`MAIL_SUPPRESS_SEND=true`), so booking notifications and password-reset links are not sent. The Railway workspace is on a Trial plan with limited credit.
+- **Known limits:** the public demo has no payment gateway; bookings are requests that staff approve. Owner notifications for contact messages and booking requests are delivered through the Static Forms HTTPS relay (verified live 29 Dec 2026). Railway blocks outbound SMTP, so guest confirmations, booking-status emails and password-reset links are not sent. The Railway workspace is on a Trial plan with limited credit; Static Forms' free tier allows 250 submissions per 30 days on one form and can silently suppress rapid bursts even when it returns `success: true`.
 
 ### Campus Coin — full-stack on Railway
 
